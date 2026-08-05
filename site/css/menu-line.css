@@ -1,0 +1,71 @@
+/* ==========================================================================
+   FUEGO TAPASBAR — menu-line.css
+   Menu version 3 · keeps the LIVE menu exactly as it is (the text/cards
+   layout) and adds one large watercolour scene per category in the margin.
+
+   Scoped html[data-menu="line"].
+   ========================================================================== */
+
+/* The menu column is narrowed here (82rem -> 64rem) ON THIS PAGE ONLY, purely
+   to open a real gutter. At 82rem there is ~64px of gutter at 1440px, so any
+   drawing worth looking at had to sit on top of the dish list — which is why
+   the art used to be a 16%-opacity watermark. Narrowing the column buys ~200px
+   of true margin and also shortens the line length, which the two-column list
+   benefits from anyway. */
+html[data-menu="line"] .menu-section { position: relative; overflow: clip; }
+html[data-menu="line"] .menu-section .container { max-width: 64rem; }
+
+.side-art {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  /* Watercolour sketches — they live entirely in the margin, so they no longer
+     have to fade out behind text. */
+  opacity: 0.95;
+  /* Fill the gutter, never more: whatever is left after the 64rem column, less
+     3rem. That 3rem covers both the gap to the column AND the extra width the
+     rotation adds to the bounding box — at 2.5rem the art overhung the screen
+     edge by 2px.
+     Capped at 15rem, not 20rem: the source spreads are only ~1420px wide, so a
+     single cropped dish is 139–280px. Past ~240px they visibly upscale. */
+  width: clamp(7rem, calc((100vw - 64rem) / 2 - 3rem), 15rem);
+  display: none;                 /* only once there is room to place it */
+}
+/* Cap the height as well as the width. The sketches have wildly different
+   aspects (meat is 277x169 landscape, mocktails 139x286 portrait) and rotating
+   a TALL box grows its bounding width far more than a short one — unclamped,
+   mocktails ate its clearance down to 11px and overhung the screen by 4px.
+   object-fit keeps the aspect while the box is constrained. */
+.side-art img {
+  display: block;
+  width: 100%; height: auto;
+  max-height: 20rem;
+  object-fit: contain;
+}
+
+/* Anchored to the COLUMN EDGE, not to the viewport edge. Positioning from the
+   centre line means the art's inner edge is always clear of the text column at
+   every viewport width — overlap is structurally impossible, rather than
+   something that happens to look fine at the width we tested.
+
+   The gap is 1.75rem, not the 0.75rem you'd expect: the rotation below grows
+   each box's bounding rect by ~10px per side, which ate almost all of a 0.75rem
+   gap (measured 4px of clearance left). Keep the gap > rotation growth. */
+/* Rotation kept small (3deg): every degree widens the bounding box by roughly
+   height x sin(angle), and the tall portrait sketches are ~320px tall, so 6deg
+   was costing ~35px of clearance on its own. */
+.side-art--left  { right: calc(50% + 32rem + 1.75rem); top: 14%; transform: rotate(-3deg); }
+.side-art--right { left:  calc(50% + 32rem + 1.75rem); top: 22%; transform: rotate(3deg); }
+.side-art--low   { top: auto; bottom: 8%; }
+
+/* Below 1360px the gutter is narrower than the drawing's own minimum, so it
+   would bleed off the screen edge. Hidden rather than clipped — measured: at
+   1280px the art overhung the viewport by 28px. */
+@media (min-width: 1360px) { .side-art { display: block; } }
+
+/* keep the menu itself above the art regardless */
+html[data-menu="line"] .menu-section .container { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .side-art { transition: opacity 0.6s var(--ease-out); }
+}

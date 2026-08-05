@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="intro-active">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Intro preview · Tapasbar Fuego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..700,0..1;1,9..144,300..700,0..1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    /* Scaffolding only — this page exists so the loading screen can be watched
+       and replayed on demand. The real one runs once per session and self-exits. */
+    .replay {
+      position: fixed; z-index: 400; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+      display: flex; gap: 0.5rem; align-items: center;
+      background: var(--houtskool); color: var(--crema);
+      border: 0; border-radius: 999px; cursor: pointer;
+      padding: 0.75rem 1.5rem; min-height: 2.75rem;
+      font-family: var(--font-body); font-size: 0.875rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .replay:hover { background: var(--chili); }
+    html.intro-active .intro__skip { display: none; }  /* nothing to skip to here */
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" focusable="false">
+    <symbol id="bot-tulip" viewBox="0 0 100 220">
+      <path d="M50 220C50 172 50 124 50 94" stroke="#4A6B3A" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M50 192C30 177 17 151 20 120c15 13 26 38 30 62Z" fill="#5F7048"/>
+      <path d="M50 176c21-13 33-38 30-68-15 13-26 38-30 62Z" fill="#43602F"/>
+      <path d="M22 78C22 40 34 14 50 8c16 6 28 32 28 70 0 19-12 29-28 29S22 97 22 78Z" fill="#8E1B2E"/>
+      <path d="M35 94C30 63 36 31 46 11c3 23-2 55-3 84Z" fill="#F2B233"/>
+      <path d="M57 95c0-30 4-62 0-83 10 19 14 51 10 82Z" fill="#F2B233" opacity=".9"/>
+      <path d="M50 107c-8-6-12-15-12-25 6 9 12 13 12 25Z" fill="#6E1223"/>
+    </symbol>
+    <symbol id="bot-rose" viewBox="0 0 100 100">
+      <path d="M50 3a47 47 0 1 1-.1 0Z" fill="#D95F5A"/>
+      <path d="M50 15a35 35 0 1 0 .1 0Z" fill="#EE8C82"/>
+      <path d="M50 27a23 23 0 1 1-.1 0Z" fill="#DE6F68"/>
+      <path d="M50 38a12 12 0 1 0 .1 0Z" fill="#F6BCAE"/>
+      <path d="M50 3v12M97 50H85M50 97V85M3 50h12" stroke="#B94A46" stroke-width="2.5" opacity=".55"/>
+    </symbol>
+    <symbol id="bot-orange" viewBox="0 0 140 190">
+      <path d="M70 190c-5-42-9-84-4-126 2-20 8-36 16-48" stroke="#4A6B3A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="40" cy="126" rx="25" ry="12" fill="#5F7048" transform="rotate(-28 40 126)"/>
+      <ellipse cx="101" cy="96" rx="25" ry="12" fill="#43602F" transform="rotate(24 101 96)"/>
+      <ellipse cx="46" cy="68" rx="21" ry="10" fill="#5F7048" transform="rotate(-16 46 68)"/>
+      <circle cx="96" cy="146" r="23" fill="#F0A32E"/><circle cx="96" cy="146" r="23" fill="none" stroke="#D2831C" stroke-width="2"/>
+      <circle cx="50" cy="30" r="18" fill="#F7B944"/><circle cx="50" cy="30" r="18" fill="none" stroke="#D2831C" stroke-width="2"/>
+      <g fill="#FFFCF3"><circle cx="106" cy="46" r="7"/><circle cx="117" cy="56" r="7"/><circle cx="106" cy="66" r="7"/><circle cx="95" cy="56" r="7"/></g>
+      <circle cx="106" cy="56" r="4" fill="#F2B233"/>
+    </symbol>
+    <symbol id="bot-agave" viewBox="0 0 200 130">
+      <path d="M100 130C60 126 24 104 4 76c36 2 72 22 96 54Z" fill="#7E9B7A"/>
+      <path d="M100 130c40-4 76-26 96-54-36 2-72 22-96 54Z" fill="#7E9B7A"/>
+      <path d="M100 130C74 118 50 92 40 58c28 14 50 40 60 72Z" fill="#93AE84"/>
+      <path d="M100 130c26-12 50-38 60-72-28 14-50 40-60 72Z" fill="#93AE84"/>
+      <path d="M100 130c-8-24-12-56-4-90 12 34 12 64 4 90Z" fill="#AEC49B"/>
+      <path d="M100 130c-4-20-4-46 0-68" stroke="#C98A8A" stroke-width="3" fill="none" opacity=".65"/>
+    </symbol>
+    <symbol id="bot-sprig" viewBox="0 0 90 160">
+      <path d="M45 160c-3-40-5-80 1-120" stroke="#5F7048" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#6C8FD6">
+        <g transform="translate(46,40)"><circle cy="-9" r="7"/><circle cx="9" r="7"/><circle cy="9" r="7"/><circle cx="-9" r="7"/><circle r="3.5" fill="#F2B233"/></g>
+        <g transform="translate(27,80)"><circle cy="-8" r="6"/><circle cx="8" r="6"/><circle cy="8" r="6"/><circle cx="-8" r="6"/><circle r="3" fill="#F2B233"/></g>
+        <g transform="translate(63,108)"><circle cy="-8" r="6"/><circle cx="8" r="6"/><circle cy="8" r="6"/><circle cx="-8" r="6"/><circle r="3" fill="#F2B233"/></g>
+      </g>
+    </symbol>
+    <symbol id="bot-tile" viewBox="0 0 60 60">
+      <rect width="60" height="60" fill="#FCFAF3"/>
+      <g fill="none" stroke="#3B62A8" stroke-width="2.2">
+        <path d="M30 6 46 30 30 54 14 30Z"/><circle cx="30" cy="30" r="7"/>
+        <path d="M6 6q12 12 0 24M54 6q-12 12 0 24M6 54q12-12 0-24M54 54q-12-12 0-24"/>
+      </g>
+      <g fill="#3B62A8"><circle cx="30" cy="12" r="2.6"/><circle cx="48" cy="30" r="2.6"/><circle cx="30" cy="48" r="2.6"/><circle cx="12" cy="30" r="2.6"/></g>
+    </symbol>
+  </svg>
+
+  <div class="intro" id="intro">
+    <div class="intro__particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="intro__garden" aria-hidden="true">
+      <span class="intro__sprig" style="--x:-4%;--b:-4%;--w:15%;--r:-9deg;--d:0s"><svg viewBox="0 0 100 220"><use href="#bot-tulip"/></svg></span>
+      <span class="intro__sprig" style="--x:6%;--b:2%;--w:12%;--r:6deg;--d:.06s"><svg viewBox="0 0 100 220"><use href="#bot-tulip"/></svg></span>
+      <span class="intro__sprig" style="--x:0%;--b:17%;--w:8%;--d:.12s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:9%;--b:14%;--w:9%;--d:.04s"><svg viewBox="0 0 60 60"><use href="#bot-tile"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:11%;--b:25%;--w:6%;--d:.16s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig" style="--x:16%;--b:2%;--w:7%;--r:5deg;--d:.1s"><svg viewBox="0 0 90 160"><use href="#bot-sprig"/></svg></span>
+      <span class="intro__sprig" style="--x:1%;--b:34%;--w:12%;--r:-5deg;--d:.14s"><svg viewBox="0 0 100 220"><use href="#bot-tulip"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:9%;--b:44%;--w:7%;--d:.2s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:-2%;--b:50%;--w:9%;--d:.08s"><svg viewBox="0 0 60 60"><use href="#bot-tile"/></svg></span>
+
+      <span class="intro__sprig intro__sprig--hang" style="--x:2%;--t:-3%;--w:10%;--d:.05s"><svg viewBox="0 0 60 60"><use href="#bot-tile"/></svg></span>
+      <span class="intro__sprig intro__sprig--hang" style="--x:11%;--t:-4%;--w:7%;--r:-8deg;--d:.12s"><svg viewBox="0 0 90 160"><use href="#bot-sprig"/></svg></span>
+      <span class="intro__sprig intro__sprig--hang intro__sprig--opt" style="--x:18%;--t:1%;--w:6%;--d:.18s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig intro__sprig--hang" style="--x:80%;--t:-4%;--w:14%;--r:8deg;--d:.06s"><svg viewBox="0 0 140 190"><use href="#bot-orange"/></svg></span>
+      <span class="intro__sprig intro__sprig--hang" style="--x:91%;--t:2%;--w:9%;--d:.13s"><svg viewBox="0 0 60 60"><use href="#bot-tile"/></svg></span>
+      <span class="intro__sprig intro__sprig--hang intro__sprig--opt" style="--x:73%;--t:-3%;--w:7%;--r:6deg;--d:.19s"><svg viewBox="0 0 90 160"><use href="#bot-sprig"/></svg></span>
+
+      <span class="intro__sprig" style="--x:86%;--b:38%;--w:13%;--r:7deg;--d:.15s"><svg viewBox="0 0 100 220"><use href="#bot-tulip"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:79%;--b:48%;--w:7%;--d:.21s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:93%;--b:26%;--w:9%;--d:.09s"><svg viewBox="0 0 60 60"><use href="#bot-tile"/></svg></span>
+      <span class="intro__sprig" style="--x:78%;--b:-5%;--w:20%;--d:.02s"><svg viewBox="0 0 200 130"><use href="#bot-agave"/></svg></span>
+      <span class="intro__sprig" style="--x:89%;--b:6%;--w:13%;--r:9deg;--d:.07s"><svg viewBox="0 0 100 220"><use href="#bot-tulip"/></svg></span>
+      <span class="intro__sprig" style="--x:72%;--b:14%;--w:8%;--d:.17s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:66%;--b:24%;--w:11%;--r:-6deg;--d:.11s"><svg viewBox="0 0 140 190"><use href="#bot-orange"/></svg></span>
+
+      <span class="intro__sprig intro__sprig--opt" style="--x:32%;--b:-3%;--w:6%;--r:-4deg;--d:.2s"><svg viewBox="0 0 90 160"><use href="#bot-sprig"/></svg></span>
+      <span class="intro__sprig intro__sprig--opt" style="--x:60%;--b:-4%;--w:7%;--d:.22s"><svg viewBox="0 0 100 100"><use href="#bot-rose"/></svg></span>
+    </div>
+    <div class="intro__orbit" aria-hidden="true">
+      <img class="intro__item" src="/assets/bowls/paella.webp" alt="" width="460" height="313">
+      <img class="intro__item" src="/assets/bowls/bravas.webp" alt="" width="460" height="300">
+      <img class="intro__item" src="/assets/bowls/stew.webp" alt="" width="460" height="292">
+      <img class="intro__item" src="/assets/bowls/ceramic.webp" alt="" width="329" height="269">
+      <img class="intro__item" src="/assets/bowls/tagine.webp" alt="" width="460" height="293">
+      <span class="intro__mark">FUEGO<span class="spark">.</span></span>
+    </div>
+    <p class="intro__tag" aria-hidden="true">tapas &amp; cocktails</p>
+    <div class="intro__bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <button class="replay" type="button" id="replay">Replay ↻</button>
+
+  <script>
+    // The orbit maths live in main.js behind the session check, so this page
+    // runs its own copy — the ring must spin here too or the preview lies.
+    (function () {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var intro = document.getElementById("intro");
+      var spin = 0, last = 0;
+
+      var place = function () {
+        var items = intro.querySelectorAll(".intro__item");
+        var orbit = intro.querySelector(".intro__orbit");
+        var n = items.length;
+        for (var i = 0; i < n; i++) {
+          var a = ((i / n) * 360 + spin) * (Math.PI / 180);
+          var r = orbit.clientWidth * 0.35;
+          items[i].style.transform =
+            "translate(" + (Math.cos(a) * r).toFixed(1) + "px," + (Math.sin(a) * r).toFixed(1) + "px)" +
+            " rotate(" + (Math.sin(a) * 8).toFixed(1) + "deg)";
+        }
+      };
+      place();
+
+      if (!reduceMotion) {
+        window.requestAnimationFrame(function tick(t) {
+          if (last) spin = (spin + (t - last) * 0.018) % 360;
+          last = t;
+          place();
+          window.requestAnimationFrame(tick);
+        });
+      }
+
+      // Replay by swapping in a fresh clone: re-adding a class would not restart
+      // CSS animations that have already finished with fill:forwards.
+      document.getElementById("replay").addEventListener("click", function () {
+        var fresh = intro.cloneNode(true);
+        intro.parentNode.replaceChild(fresh, intro);
+        intro = fresh;
+        place();
+      });
+    })();
+  </script>
+</body>
+</html>

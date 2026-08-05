@@ -1,0 +1,123 @@
+/* ==========================================================================
+   FUEGO TAPASBAR — fonts.css
+   Seven complete type systems for review. Each block swaps the whole site's
+   typography: hero wordmark, headings, dish names, italic accents, body copy.
+   PREVIEW ONLY — once a direction is picked, fold its values into main.css
+   :root and delete this file.
+
+   The `.wordmark` / `.wordmark--contrast` base rules these pages style
+   against live in main.css (the live hero), so this file only needs to
+   supply the per-font token overrides below.
+   ========================================================================== */
+
+/* 1 · FRAUNCES + INTER TIGHT — the current system.
+   Warm, slightly wonky editorial serif. Organic, hand-cut, bistro-ish. */
+html[data-font="fraunces"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 560;
+  --display-weight-hero: 500;
+  --display-tracking: -0.015em;
+  --display-vsettings: "opsz" 144, "WONK" 1;
+  --mask-pad: 0.22em;
+}
+
+/* 2 · BODONI MODA + INTER TIGHT
+   Extreme stroke contrast, hairline serifs. Fashion-magazine formality. */
+html[data-font="bodoni"] {
+  --font-display: "Bodoni Moda", Didot, Georgia, serif;
+  --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-weight-hero: 500;
+  --display-tracking: -0.005em;
+  --display-vsettings: normal;
+  --mask-pad: 0.4em;
+}
+
+/* 3 · CORMORANT GARAMOND + JOST
+   Delicate old-style garamond with a geometric sans. The most French. */
+html[data-font="cormorant"] {
+  --font-display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-body: "Jost", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-weight-hero: 600;
+  --display-tracking: -0.01em;
+  --display-vsettings: normal;
+  --mask-pad: 0.26em;
+}
+
+/* 4 · INSTRUMENT SERIF + DM SANS
+   High-contrast display serif, tight and contemporary. Gallery-poster energy. */
+html[data-font="instrument"] {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-weight-hero: 400;
+  --display-tracking: -0.02em;
+  --display-vsettings: normal;
+  --mask-pad: 0.26em;
+}
+
+/* 5 · NEWSREADER + FIGTREE
+   Literary text serif with a soft, readable sans. Quietly premium. */
+html[data-font="newsreader"] {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-weight-hero: 400;
+  --display-tracking: -0.02em;
+  --display-vsettings: "opsz" 72;
+  --mask-pad: 0.26em;
+}
+
+/* 6 · BRICOLAGE GROTESQUE + SOURCE SERIF 4 — the inverted pairing.
+   Characterful grotesque headlines over a serif body. Warm and human.
+   Bricolage has no true italic, so italics borrow the body serif. */
+html[data-font="bricolage"] {
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-italic: var(--font-body);
+  --display-weight: 700;
+  --display-weight-hero: 700;
+  --display-tracking: -0.03em;
+  --display-vsettings: "opsz" 96;
+  --mask-pad: 0.24em;
+}
+html[data-font="bricolage"] .dish-name { letter-spacing: 0.02em; }
+
+/* 7 · FAMILJEN GROTESK + INTER TIGHT
+   Clean Scandinavian grotesque with a genuine italic. The most modern. */
+html[data-font="familjen"] {
+  --font-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-weight-hero: 600;
+  --display-tracking: -0.035em;
+  --display-vsettings: normal;
+  --mask-pad: 0.22em;
+}
+
+/* Sans-display systems need the tiny hero tail a touch larger to stay legible */
+html[data-font="bricolage"] .wordmark--contrast .tail,
+html[data-font="familjen"] .wordmark--contrast .tail { font-size: 0.3em; }
+
+/* ---------- Font switcher (preview only) ---------- */
+.font-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 1rem; z-index: 80;
+  display: flex; gap: 0.25rem; padding: 0.3125rem; max-width: calc(100vw - 2rem);
+  overflow-x: auto; scrollbar-width: none;
+  background: rgba(25, 21, 18, 0.94); border: 1px solid var(--messing); border-radius: 999px;
+  font-family: "Inter Tight", system-ui, sans-serif; font-size: 0.8125rem;
+}
+.font-bar::-webkit-scrollbar { display: none; }
+.font-bar a {
+  padding: 0.5rem 0.875rem; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  color: var(--crema); font-weight: 600;
+}
+.font-bar a:hover { background: rgba(251, 247, 236, 0.14); }
+.font-bar a[aria-current="true"] { background: var(--fuego); color: var(--houtskool); }
+@media (max-width: 767px) {
+  .font-bar { font-size: 0.75rem; bottom: 0.5rem; }
+  .font-bar a { padding: 0.5rem 0.6875rem; }
+  body:has(.font-bar) .hero-foot { padding-bottom: 4.75rem; }
+}

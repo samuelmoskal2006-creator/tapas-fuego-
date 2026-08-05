@@ -1,0 +1,121 @@
+/* home-v2.css — the drawn-menu skin for the homepage.
+ *
+ * Loaded ONLY by index-v2.html, after main.css. Everything is scoped under
+ * [data-home="v2"] so that even if it were pulled onto another page by mistake
+ * it could not touch it. Structure, copy and motion are untouched — this is
+ * purely a change of surface: paper instead of photographs, ink instead of
+ * white, and the same hand-drawn dishes the menu page already uses.
+ */
+
+[data-home="v2"] {
+  --ink: #2E1C10;          /* iron-gall, the writing colour throughout */
+  --ink-soft: rgba(46, 28, 16, 0.78);
+  --rule: rgba(46, 28, 16, 0.18);
+  --paper: #EFE6D2;
+}
+
+/* ---------- Paper everywhere ----------
+   One sheet running the whole page rather than a different backdrop per
+   section: the point of v2 is that the site reads as a printed menu you are
+   turning through, not a series of photographs. */
+[data-home="v2"] body {
+  background-color: var(--paper);
+  background-image: url("/assets/img/parchment-panel.jpg");
+  background-size: 1600px auto;
+  background-attachment: fixed;
+  color: var(--ink);
+}
+/* Sections that used to carry their own photo or colour now let the paper
+   through. Kept as one list so it is obvious what v2 is neutralising. */
+[data-home="v2"] .parchment-scene,
+[data-home="v2"] .ronde-scene,
+[data-home="v2"] .dark-section,
+[data-home="v2"] .yellow-section,
+[data-home="v2"] .leafy {
+  background-color: transparent;
+  background-image: none;
+  color: var(--ink);
+}
+[data-home="v2"] .ronde-scene::before,
+[data-home="v2"] .ronde-scene::after,
+[data-home="v2"] .parchment-scene::before,
+[data-home="v2"] .leafy__scene,
+[data-home="v2"] .parallax-break__overlay { display: none; }
+[data-home="v2"] .parchment-sheet { background: none; box-shadow: none; }
+
+/* A single sheet of grain over the whole page, so the paper has tooth without
+   every section stacking its own noise layer. */
+[data-home="v2"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.09; mix-blend-mode: multiply;
+}
+
+/* ---------- Type ---------- */
+[data-home="v2"] h1,
+[data-home="v2"] h2,
+[data-home="v2"] h3,
+[data-home="v2"] .price-tag,
+[data-home="v2"] .food-arc__label {
+  font-family: "Playfair Display", var(--font-display);
+  font-variation-settings: normal;
+  color: var(--ink);
+}
+[data-home="v2"] h2 { font-weight: 500; letter-spacing: -0.015em; }
+[data-home="v2"] h2 em,
+[data-home="v2"] .accent-i { font-style: italic; font-weight: 400; }
+[data-home="v2"] .eyebrow,
+[data-home="v2"] .step-num,
+[data-home="v2"] .price-tag small { color: var(--ink); }
+[data-home="v2"] .eyebrow::before { background: var(--ink); }
+[data-home="v2"] p,
+[data-home="v2"] .fine-print,
+[data-home="v2"] .lead { color: var(--ink-soft); }
+
+/* ---------- Dish lists as menu lines ---------- */
+[data-home="v2"] .dish { border-color: var(--rule); }
+[data-home="v2"] .dish:last-child { border-bottom-color: var(--rule); }
+[data-home="v2"] .dish:hover { border-top-color: var(--ink); }
+[data-home="v2"] .dish-name { color: var(--ink); }
+[data-home="v2"] .dish-desc { color: var(--ink-soft); }
+
+/* The drawn dish sits inline before its name — small, so a six-line list still
+   reads as a list rather than a gallery. */
+[data-home="v2"] .dish { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; }
+[data-home="v2"] .dish-art { display: block; width: clamp(46px, 5vw, 68px); }
+[data-home="v2"] .dish-art svg { display: block; width: 100%; height: auto; }
+[data-home="v2"] .dish-name,
+[data-home="v2"] .dish-desc { grid-column: 2; }
+
+/* ---------- Land & sea, un-photographed ----------
+   The white-on-photo treatment has no photo to sit on any more, so the type
+   goes back to ink and the poster marginalia comes off. */
+[data-home="v2"] .ronde-scene { min-height: 0; }
+[data-home="v2"] .ronde-scene h2,
+[data-home="v2"] .ronde-scene .eyebrow,
+[data-home="v2"] .scene-menu .dish-name { color: var(--ink); }
+[data-home="v2"] .scene-menu .dish-desc { color: var(--ink-soft); }
+[data-home="v2"] .scene-menu .text-link { color: var(--ink); }
+[data-home="v2"] .poster-note,
+[data-home="v2"] .poster-cross,
+[data-home="v2"] .fish { display: none; }
+
+/* ---------- The arc, drawn ---------- */
+[data-home="v2"] .plate-art { display: block; width: 100%; height: auto; }
+[data-home="v2"] .food-arc__item img,
+[data-home="v2"] .food-arc__item .plate-art {
+  border-radius: 0; box-shadow: none;   /* a drawing is not a photo on a plate */
+}
+[data-home="v2"] .food-arc::before { border-color: var(--rule); }
+[data-home="v2"] .food-arc__label { color: var(--ink); }
+
+/* ---------- Dessert ---------- */
+[data-home="v2"] .dessert-photo { max-width: 16rem; }
+[data-home="v2"] .dessert-photo svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Bits that only make sense on photography ---------- */
+[data-home="v2"] .parallax-break { display: none; }
+[data-home="v2"] .flipset__item .turn__face--back { display: none; }
+[data-home="v2"] .site-footer { background: var(--houtskool); color: var(--crema); }
+[data-home="v2"] .site-footer h3 { color: var(--crema); }
+[data-home="v2"] .site-footer p { color: rgba(251, 247, 236, 0.78); }

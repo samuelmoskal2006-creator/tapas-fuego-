@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Photo contact sheet</title>
+<style>
+ body{background:#2A1F12;color:#FBF7EC;font-family:system-ui;margin:0;padding:1rem}
+ .g{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem}
+ figure{margin:0}
+ img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px}
+ figcaption{font-size:.6rem;padding-top:.2rem;opacity:.8}
+</style></head><body>
+<div class="g" id="g"></div>
+<script>
+const names=['p_carpaccio','p_steak','p_duck','p_meatballs','p_nachos','p_cheese-plate','p_salad2',
+'p_asparagus','p_tartare','p_salmon2','p_dates','p_beet','p_crostini','p_tiramisu','p_cheesecake',
+'p_catalana','p_spritz','p_mojito','p_martini','p_sangria','p_squid'];
+document.getElementById('g').innerHTML = names.map(n=>
+ `<figure><img src="/assets/food/${n}.jpg" alt=""><figcaption>${n.replace('p_','')}</figcaption></figure>`).join('');
+</script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Bowl drawings preview</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body{background:#FDF3DC;margin:0;padding:1.5rem;font-family:system-ui}
+  h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin:1.25rem 0 .5rem}
+  .g{display:grid;grid-template-columns:repeat(7,1fr);gap:.6rem;max-width:1200px}
+  .c{background:#FFFDF6;border:3px solid #2A1F12;border-radius:1rem;
+     box-shadow:0 4px 0 #2A1F12;padding:.5rem;text-align:center}
+  .c svg{width:100%;height:auto;display:block}
+  .c b{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:.25rem}
+</style></head>
+<body>
+<div id="out"></div>
+<script>
+// the exact palettes the generator uses (scripts/menu_art.py) -- slots a1..a6
+const PAL = [
+ ['#EDE6D3','#F2B233','#D6402A','#F7C600','#FDF0CE','#8A6A3C'],
+ ['#F7C600','#7C8F52','#D6402A','#4A3B2A','#FBF1D9','#5F7048'],
+ ['#C96F3F','#F08A5D','#5F7048','#E9724C','#FCEBDA','#A6522C'],
+ ['#5F7048','#EFE7D2','#F7C600','#C96F3F','#EAF0DC','#3F4C30'],
+ ['#D6402A','#F7C600','#FBF7EC','#C96F3F','#FBE7E2','#9A2E1C'],
+];
+const IDS = ['bravas','gambas','olives','croquetas','paella','bread','copa',
+             'dessert','highball','pincho','soup','board','tumbler','ramekin'];
+fetch('/assets/bowls.svg').then(r=>r.text()).then(t=>{
+  document.body.insertAdjacentHTML('afterbegin', t);
+  document.getElementById('out').innerHTML = PAL.map((p,pi)=>{
+    const style = p.map((c,i)=>`--a${i+1}:${c}`).join(';');
+    return `<h2>palette ${pi+1}</h2><div class="g">` + IDS.map(id=>
+      `<div class="c" style="${style}"><svg viewBox="0 0 200 170"><use href="#bowl-${id}"/></svg><b>${id}</b></div>`
+    ).join('') + `</div>`;
+  }).join('');
+});
+</script>
+</body></html>

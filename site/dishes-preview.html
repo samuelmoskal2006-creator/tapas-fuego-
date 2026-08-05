@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Dish drawings preview</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body{background:#FDF3DC;margin:0;padding:1.25rem;font-family:system-ui}
+  h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .5rem;color:#2A1F12}
+  .g{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;max-width:1240px}
+  .c{background:#FFFDF6;border:3px solid #2A1F12;border-radius:.875rem;
+     box-shadow:0 4px 0 #2A1F12;padding:.4rem;text-align:center}
+  .c svg{width:100%;height:auto;display:block}
+  .c b{font-size:.55rem;letter-spacing:.04em;text-transform:uppercase;display:block;margin-top:.2rem}
+</style></head>
+<body>
+<div id="out">loading…</div>
+<script>
+const GROUPS = [
+ ['veggie','#EAF0DC',['bread-alioli','tomato-bread','corn-ribs','mushrooms','asparagus','beetroot','bravas','nachos','crostini','soup','gyoza','cauliflower','caprese']],
+ ['meat','#FBE7E2',['carpaccio','dates-bacon','goat-cheese','meatballs','ribs','burnt-ends','steak','duck','croquettes','tartare','pork','bitterbal','chicken']],
+ ['fish','#FCEBDA',['salmon-tartare','gambas','prawns-panko','salmon-rolls','salmon-fillet','tuna-tataki','cracker','bisque','calamari']],
+ ['sides','#FDF0CE',['fries','fries-cajun','salad']],
+ ['desserts','#FBEBE4',['catalana','coupe-sorbet','pina','cheesecake','dame-blanche','parfait','brownie','tiramisu']],
+ ['bar','#FDF2CE',['martini','coupe-drink','mojito','spritz','gintonic','sour','tiki','mule','cola-long','creamy','highball-fruit']],
+];
+// ?only=fish,bar narrows the set; ?cols=5 widens the tiles — handy because the
+// browser pane cannot crop a screenshot, so small tiles are unreviewable.
+const P = new URLSearchParams(location.search);
+const only = (P.get('only')||'').split(',').filter(Boolean);
+const cols = P.get('cols');
+if (cols) document.documentElement.style.setProperty('--cols', cols);
+fetch('/assets/dishes.svg').then(r=>r.text()).then(t=>{
+  document.body.insertAdjacentHTML('afterbegin', t);
+  const groups = only.length ? GROUPS.filter(g=>only.includes(g[0])) : GROUPS;
+  document.getElementById('out').innerHTML = groups.map(([label,disc,ids])=>
+    `<h2>${label} — ${ids.length}</h2><div class="g"${cols?` style="grid-template-columns:repeat(${cols},1fr)"`:''}>` + ids.map(id=>
+      `<div class="c" style="--a5:${disc}"><svg viewBox="0 0 200 170"><use href="#d-${id}"/></svg><b>${id}</b></div>`
+    ).join('') + `</div>`).join('');
+});
+</script>
+</body></html>

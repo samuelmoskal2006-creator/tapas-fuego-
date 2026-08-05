@@ -1,0 +1,14 @@
+# Python bytecode from the scripts/ helpers
+__pycache__/
+*.py[cod]
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local backups kept while iterating on the menu art
+scripts/cards-backup/
+*.bak

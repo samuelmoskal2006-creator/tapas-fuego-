@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Category scene preview</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body{background:#FBF7EC;margin:0;padding:1.25rem;font-family:system-ui}
+  .g{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1100px}
+  .c{background:#FDF3DC;border:2px solid #2A1F12;border-radius:.75rem;padding:.5rem;text-align:center}
+  .c svg{width:100%;height:auto;display:block}
+  .c b{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:.3rem}
+</style></head>
+<body>
+<div class="g" id="out">loading…</div>
+<script>
+const IDS=['veggie','meat','fish','sides','desserts','cocktails','mocktails'];
+fetch('/assets/heroes.svg').then(r=>r.text()).then(t=>{
+  document.body.insertAdjacentHTML('afterbegin', t);
+  document.getElementById('out').innerHTML = IDS.map(id=>
+    `<div class="c"><svg viewBox="0 0 240 200"><use href="#hero-${id}"/></svg><b>${id}</b></div>`).join('');
+});
+</script>
+</body></html>

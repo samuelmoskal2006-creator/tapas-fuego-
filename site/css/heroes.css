@@ -1,0 +1,54 @@
+/* ==========================================================================
+   FUEGO TAPASBAR — heroes.css
+   Saved-for-later hero compositions, not live. The production hero is
+   "Contrast" (main.css .wordmark--contrast). These two are bookmarked in
+   case either direction comes back into play:
+     · Neon  (/hero-neon.html)  — homage to the Fuego wall sign, Monoton
+     · Split (/hero-split.html) — TAPAS top-left (Anton) / endlessly
+                                   bottom-right (DM Mono)
+   ========================================================================== */
+
+/* Shared shell for both saved references */
+.type-zone {
+  position: relative; z-index: 1; flex: 1;
+  padding: clamp(4.5rem, 11vh, 6.5rem) var(--space-gutter) 0;
+  min-height: 0;
+}
+.hw { color: var(--crema); line-height: 0.82; margin: 0; }
+.hw .ember { color: var(--fuego); }
+
+/* NEON — Monoton */
+html[data-hero="neon"] .hero-media::after { background: rgba(12, 10, 8, 0.62); }
+html[data-hero="neon"] .type-zone { display: grid; place-content: center; text-align: center; }
+html[data-hero="neon"] .hw--a {
+  font-family: "Monoton", cursive; font-size: 14vw; line-height: 1.05;
+  color: var(--fuego); transform: rotate(-2.5deg);
+  text-shadow: 0 0 0.06em rgba(247,198,0,0.9), 0 0 0.28em rgba(247,198,0,0.45);
+}
+html[data-hero="neon"] .hw--b {
+  font-family: "Inter Tight", sans-serif; font-weight: 600;
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem); letter-spacing: 0.4em;
+  text-transform: uppercase; margin-top: 1.5rem; color: var(--crema);
+}
+@media (max-width: 767px) {
+  html[data-hero="neon"] .hw--a { font-size: 22vw; }
+  html[data-hero="neon"] .hw--b { font-size: 0.75rem; letter-spacing: 0.28em; }
+}
+
+/* SPLIT — Anton + DM Mono */
+html[data-hero="split"] .hw--a {
+  position: absolute; top: clamp(3.5rem, 9vh, 6rem); left: var(--space-gutter);
+  font-family: "Anton", Impact, sans-serif; font-size: 21vw; letter-spacing: -0.01em;
+}
+html[data-hero="split"] .hw--b {
+  position: absolute; right: var(--space-gutter); bottom: 6%; text-align: right;
+  font-family: "DM Mono", ui-monospace, monospace; font-weight: 300;
+  font-size: clamp(1rem, 2.4vw, 2rem); letter-spacing: 0.34em; text-transform: uppercase;
+}
+/* Let the "y" descender in "endlessly" live outside the reveal mask without clipping */
+html[data-hero="split"] .hw--b .line-mask { padding-bottom: 0.3em; margin-bottom: -0.3em; }
+@media (max-width: 767px) {
+  /* top offset clears the 72px fixed header — a bug caught & fixed while this was live */
+  html[data-hero="split"] .hw--a { font-size: 27vw; top: 5.5rem; }
+  html[data-hero="split"] .hw--b { font-size: 0.875rem; letter-spacing: 0.28em; bottom: 4%; }
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tapasbar Fuego · All-you-can-eat tapas in Harderwijk</title>
+  <meta name="description" content="Tapasbar Fuego on the Bruggestraat in Harderwijk. All-you-can-eat tapas for €42.50 pp, every evening from 5 pm. Book a table online.">
+  <link rel="canonical" href="https://www.fuego-tapasbar.nl/">
+  <link rel="alternate" hreflang="nl" href="https://www.fuego-tapasbar.nl/nl/">
+  <link rel="alternate" hreflang="en" href="https://www.fuego-tapasbar.nl/">
+  <meta property="og:title" content="Tapasbar Fuego · All-you-can-eat tapas in Harderwijk">
+  <meta property="og:description" content="All-you-can-eat tapas for €42.50 pp — every evening from 5 pm on the Bruggestraat in Harderwijk.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/img/img_0650.jpeg">
+  <link rel="icon" href="/assets/img/logo-wit.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..700,0..1;1,9..144,300..700,0..1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css?v=20260803l">
+  <!-- Decide before first paint whether the intro runs, so returning visitors
+       never see it flash. Inline on purpose: a deferred script would paint the
+       page first. Wrapped in try/catch because sessionStorage throws in
+       private-mode Safari and on file:// — failing there must not block the page. -->
+  <script>try{if(!sessionStorage.getItem("fuego-intro"))document.documentElement.classList.add("intro-active")}catch(e){}</script>
+  <!-- This page is a scroll sequence, so the browser restoring a mid-page scroll
+       on reload lands you in the middle of it with every reveal already spent.
+       Start at the top and let the story run in order. -->
+  <script>history.scrollRestoration = "manual";</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Tapasbar Fuego",
+    "servesCuisine": "Spanish",
+    "priceRange": "€€",
+    "telephone": "+31341427207",
+    "email": "info@fuego-tapasbar.nl",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bruggestraat 45",
+      "postalCode": "3841 CM",
+      "addressLocality": "Harderwijk",
+      "addressCountry": "NL"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "17:00",
+      "closes": "22:30"
+    },
+    "acceptsReservations": "https://www.fuego-tapasbar.nl/reserveren.html",
+    "menu": "https://www.fuego-tapasbar.nl/menukaart.html",
+    "sameAs": [
+      "https://www.facebook.com/Tapasbar-Fuego-169963369818555/",
+      "https://www.instagram.com/tapasbarfuego"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" focusable="false">
+    <symbol id="ic-chili" viewBox="0 0 16 16"><path fill="currentColor" d="M8.7.3c.3 2.2-.5 3.6-1.6 4.9C5.9 6.6 4.5 8 4.5 10.1a3.8 3.8 0 0 0 7.6.3c.5-2.6-.8-4.2-1.7-5.4-.5.7-.9 1.5-.8 2.5-1.3-1.1-1.9-3.4-.9-7.2z"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1l2.6 5.55L18.5 7.4l-4.25 4.27L15.3 18 10 15.05 4.7 18l1.05-6.33L1.5 7.4l5.9-.85z"/></symbol>
+  </svg>
+
+  <div class="intro" id="intro">
+    <!-- The loading animation itself. Rate and exit are driven from js/main.js:
+         the clip runs longer than the hold we want, so it is sped up to fit
+         rather than cut off part-way. muted+playsinline are what make autoplay
+         legal on iOS; without both you get a frozen first frame. -->
+    <video class="intro__video" src="/assets/video/intro.mp4"
+           autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="intro__bar" aria-hidden="true"><span></span></div>
+    <button class="intro__skip" type="button">Skip</button>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header header-on-dark">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-word">FUEGO<span class="spark">.</span></span>
+        <span class="brand-tag">tapas &amp; cocktails</span>
+      </a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="/menukaart.html">Menu</a>
+        <a href="/reserveren.html">Contact</a>
+        <a class="lang-switch" href="/nl/" lang="nl" hreflang="nl">NL</a>
+        <a class="btn btn-primary" href="/reserveren.html">Book a table</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile menu">
+      <a href="/">Home</a>
+      <a href="/menukaart.html">Menu</a>
+      <a href="/reserveren.html">Book a table</a>
+      <a href="/nl/" lang="nl" hreflang="nl">Nederlands</a>
+    </nav>
+    <div class="menu-meta">
+      <a href="tel:+31341427207">+31 341 427 207</a>
+      <span>Bruggestraat 45, Harderwijk</span>
+      <span>Open daily from 5 pm</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="hero hero--wordmark" style="--wordmark-size:5.9vw">
+      <div class="hero-media">
+        <img src="/assets/img/img_0650.jpeg" alt="Inside Tapasbar Fuego: green velvet banquettes, yellow chairs and the neon Fuego sign on the wall" fetchpriority="high">
+      </div>
+
+      <div class="wordmark-wrap">
+        <h1 class="wordmark wordmark--contrast">
+          <span class="line-mask"><span>TAPAS</span></span>
+          <span class="line-mask tail"><span><em>endlessly</em><span class="ember">.</span></span></span>
+        </h1>
+      </div>
+
+      <div class="container hero-foot">
+        <a class="btn btn-primary btn-hero" href="/reserveren.html">Book a table <span class="arrow" aria-hidden="true">↗</span></a>
+        <p class="hero-facts">
+          <span class="muted">Tapas bar in Harderwijk, open daily from 5 pm</span>
+          <strong>All you can eat · <span class="price">€42.50</span></strong>
+          <!-- ============================================================
+               PLACEHOLDER PROOF — NOT REAL FIGURES. DO NOT PUBLISH AS-IS.
+               Replace 0.0 and 000 with Fuego's actual Google rating and
+               review count, then delete data-placeholder to remove the
+               dashed warning outline.
+               ============================================================ -->
+          <a class="hero-proof" data-placeholder href="https://www.google.com/search?q=Tapasbar+Fuego+Harderwijk&amp;hl=nl#lrd=,1,,," target="_blank" rel="noopener">
+            <span class="hero-proof__score"><span class="u-sr-only">Rated </span>0.0</span>
+            <span class="hero-proof__meta">
+              <span class="hero-proof__stars" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><use href="#ic-star"/></svg><svg viewBox="0 0 20 20"><use href="#ic-star"/></svg><svg viewBox="0 0 20 20"><use href="#ic-star"/></svg><svg viewBox="0 0 20 20"><use href="#ic-star"/></svg><svg viewBox="0 0 20 20"><use href="#ic-star"/></svg>
+              </span>
+              <span class="hero-proof__count">out of 5 · 000 Google reviews</span>
+            </span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section parchment-scene" data-chapter="How it works" id="concept" data-slide="right">
+      <div class="container">
+        <div class="parchment-sheet" data-reveal>
+          <div class="steps-grid">
+        <div class="steps-sticky" data-reveal>
+          <p class="eyebrow">01 · The concept</p>
+          <h2 style="margin-top:1.25rem">How <em class="accent-i">unlimited</em> works</h2>
+          <p class="price-tag">€42.50 <small>per person · all you can eat</small></p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <p><strong>Pick two tapas per person, per round.</strong> Veggie, meat, fish — mix as you like.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <p><strong>Finished? Just order another round.</strong> All evening long, until 10:30 pm.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <p><strong>One price.</strong> Kids aged 3–9 join for €15.95, under 3 eat free.</p>
+            </li>
+          </ol>
+          <p class="fine-print" data-reveal>Allergies or dietary wishes? Let us know in advance and we'll think along — though we can never fully rule out cross-contamination. The all-you-can-eat concept applies per table and per person; we can't make individual exceptions. Alongside the menu we serve changing seasonal dishes.</p>
+        </div>
+        </div>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="section leafy pinned-scene" data-chapter="Round one · veggie" id="ronde-vega" data-slide="right" style="padding-top:0" data-grow>
+      <div class="leafy__scene" aria-hidden="true">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1440" height="106" fill="#F7C600"/>
+          <g fill="#B9C0A4">
+            <ellipse cx="132" cy="98" rx="34" ry="15"/><ellipse cx="172" cy="101" rx="22" ry="11"/>
+            <ellipse cx="398" cy="96" rx="29" ry="14"/><ellipse cx="430" cy="100" rx="19" ry="10"/>
+            <ellipse cx="1046" cy="97" rx="35" ry="16"/><ellipse cx="1086" cy="101" rx="21" ry="11"/>
+            <ellipse cx="1296" cy="99" rx="27" ry="13"/>
+          </g>
+          <g transform="translate(742,0)">
+            <path d="M-13 105 -7 44 7 44 13 105Z" fill="#5F7048"/>
+            <g stroke="#5F7048" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M0 44-26 18"/><path d="M0 44 26 18"/><path d="M0 44-26 70"/><path d="M0 44 26 70"/>
+            </g>
+            <circle cy="44" r="5" fill="#5F7048"/>
+          </g>
+          <rect y="105" width="1440" height="195" fill="#C4CBAB"/>
+          <path d="M0 140C300 128 560 150 820 140 1060 130 1270 148 1440 138L1440 300 0 300Z" fill="#AEB894"/>
+          <path d="M0 196C320 184 600 206 880 194 1120 184 1310 202 1440 194L1440 300 0 300Z" fill="#96A57C"/>
+          <path d="M0 252C340 240 620 262 900 250 1140 240 1320 258 1440 250L1440 300 0 300Z" fill="#7C8C61"/>
+          <g stroke="#C3A677" stroke-width="4" fill="none" opacity=".85">
+            <path d="M0 166C300 154 560 176 820 166 1060 156 1270 174 1440 164"/>
+            <path d="M0 224C320 212 600 234 880 222 1120 212 1310 230 1440 222"/>
+          </g>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">02 · Round one</p>
+          <h2 style="margin-top:1.25rem">Start <em class="accent-i">green</em></h2>
+        </div>
+        <div class="food-arc" data-arc>
+          <span class="food-arc__item" data-name="Corn ribs"><img src="/assets/food/veg-spread.jpg" alt="Corn ribs" loading="lazy" width="500" height="500"></span>
+          <span class="food-arc__item" data-name="Beetroot carpaccio"><img src="/assets/food/salad-bowl.jpg" alt="Beetroot carpaccio" loading="lazy" width="500" height="500"></span>
+          <span class="food-arc__item" data-name="Gyoza"><img src="/assets/food/gyoza.jpg" alt="Gyoza" loading="lazy" width="500" height="500"></span>
+          <span class="food-arc__item" data-name="Patatas bravas"><img src="/assets/food/fries.jpg" alt="Patatas bravas" loading="lazy" width="500" height="500"></span>
+          <span class="food-arc__item" data-name="Cauliflower"><img src="/assets/food/green-bowl.jpg" alt="Cauliflower" loading="lazy" width="500" height="500"></span>
+          <span class="food-arc__item" data-name="Tomato salad"><img src="/assets/food/veggie-bowl.jpg" alt="Tomato salad" loading="lazy" width="500" height="500"></span>
+          <p class="food-arc__label" data-arc-label aria-live="polite"></p>
+        </div>
+        <p class="ronde-more" style="text-align:center" data-reveal><a class="text-link" href="/menukaart.html#vega">All veggie tapas →</a></p>
+      </div>
+    </section>
+
+    <section class="section ronde-scene" data-chapter="Round two · meat &amp; fish" id="ronde-vlees-vis" data-slide="right"
+             style="--ground-img:url('/assets/img/nl-landschap.jpg')">
+        <svg class="poster-cross" aria-hidden="true" viewBox="0 0 24 24" style="--x:14%;--y:46%"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="poster-cross" aria-hidden="true" viewBox="0 0 24 24" style="--x:88%;--y:44%"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <svg class="poster-cross" aria-hidden="true" viewBox="0 0 24 24" style="--x:48%;--y:9%"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">03 · Round two</p>
+          <h2 style="margin-top:1.25rem">From land <em class="accent-i">and sea</em></h2>
+        </div>
+        <div class="scene-menu" data-reveal>
+          <div>
+            <ul class="dish-list">
+              <li class="dish"><span class="dish-name">Vitello tonnato</span><span class="dish-desc">thinly sliced veal, tuna mayonnaise, olives, sun-dried tomatoes</span></li>
+              <li class="dish"><span class="dish-name">Gamba pil pil <svg class="icon-chili" aria-hidden="true"><use href="#ic-chili"/></svg></span><span class="dish-desc">prawns in spicy garlic oil</span></li>
+              <li class="dish"><span class="dish-name">Duck breast</span><span class="dish-desc">hoisin sauce, spring onion</span></li>
+              <li class="dish"><span class="dish-name">Tuna tataki <svg class="icon-chili" aria-hidden="true"><use href="#ic-chili"/></svg></span><span class="dish-desc">wasabi, mango, spring onion</span></li>
+              <li class="dish"><span class="dish-name">Steak tartare</span><span class="dish-desc">brioche, egg-yolk cream</span></li>
+              <li class="dish"><span class="dish-name">Spare ribs</span><span class="dish-desc">slow-cooked, off the bone</span></li>
+            </ul>
+            <p class="ronde-more" data-reveal><a class="text-link" href="/menukaart.html">The full menu →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section yellow-section on-yellow" data-chapter="On to dessert" id="toetje">
+      <div class="container dessert-inner">
+        <div data-reveal>
+          <p class="eyebrow">04 · On to dessert</p>
+          <h2 style="margin-top:1.25rem">A sweet <em class="accent-i">finish</em></h2>
+          <p style="margin-top:1.5rem;max-width:26em">After all those rounds: Spanish classics and homemade treats from our own kitchen.</p>
+          <p class="ronde-more"><a class="btn btn-ghost" href="/menukaart.html#desserts">See all desserts</a></p>
+          <!-- Crema catalana, the Spanish classic already first on the dessert
+               list. Read from the outside in: a wide shallow cazuela seen at a
+               low angle, its caramel crust cracked open with one shard tipped
+               up on the spoon. Drawn bottom-up so the stagger in main.js builds
+               it the way it is served. -->
+          <figure class="cake-draw" aria-hidden="true">
+            <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- saucer -->
+              <ellipse cx="170" cy="212" rx="140" ry="30"/>
+              <!-- cazuela: deep enough to read as a dish, not a plate -->
+              <ellipse cx="170" cy="150" rx="112" ry="34"/>
+              <path d="M58,150 v20 q0,30 34,42 q78,20 156,0 q34,-12 34,-42 v-20"/>
+              <!-- the two ear handles it is baked in -->
+              <path d="M58,158 q-26,-4 -30,12 q-4,17 22,22"/>
+              <path d="M282,158 q26,-4 30,12 q4,17 -22,22"/>
+              <!-- caramel crust: an inner rim so the surface reads as a lid -->
+              <ellipse cx="170" cy="150" rx="92" ry="27"/>
+              <!-- the crack running across it -->
+              <path d="M96,144 q34,16 74,16 q40,0 74,-16"/>
+              <path d="M132,134 l14,12 l-11,10"/>
+              <path d="M198,132 l13,13 l-11,11"/>
+              <!-- one shard lifted clear on the spoon -->
+              <path d="M216,104 q26,-12 42,2 q-8,18 -30,20 q-16,0 -12,-22z"/>
+              <!-- spoon -->
+              <ellipse cx="252" cy="96" rx="24" ry="15" transform="rotate(-26 252 96)"/>
+              <path d="M270,84 q30,-22 52,-38"/>
+              <!-- cinnamon stick and a twist of lemon peel on the saucer -->
+              <path d="M46,198 q30,-14 62,-8"/>
+              <path d="M48,205 q30,-14 62,-8"/>
+              <path d="M262,200 q18,-16 38,-8 q-16,18 -38,8z"/>
+              <!-- heat -->
+              <path d="M140,112 q10,-14 0,-28"/>
+              <path d="M170,106 q10,-16 0,-32"/>
+            </svg>
+          </figure>
+        </div>
+        <ul class="dish-list">
+          <li class="dish"><span class="dish-name">Crema catalana <span class="dish-price">€ 6.50</span></span><span class="dish-desc">Catalan custard with burnt sugar</span></li>
+          <li class="dish"><span class="dish-name">Coupe Fuego <span class="dish-price">€ 7.50</span></span><span class="dish-desc">three sorbets with whipped cream</span></li>
+          <li class="dish"><span class="dish-name">Dame blanche <span class="dish-price">€ 8.50</span></span><span class="dish-desc">vanilla ice cream, chocolate sauce, salted caramel, speculaas crumble</span></li>
+          <li class="dish"><span class="dish-name">Tiramisu <span class="dish-price">€ 9.50</span></span><span class="dish-desc">port-marinated strawberries, forest-fruit ice cream</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 6 · Sfeer / gallery ============ -->
+    <section class="section dark-section" data-chapter="The vibe" id="sfeer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">05 · The vibe</p>
+          <h2 class="title-stack" style="margin-top:1.5rem">SFEER</h2>
+          <p class="lead" style="margin-top:1.5rem">A few more corners of the room.</p>
+        </div>
+        <!-- Four rooms, four rows. Each photo gets the frame to itself and
+             alternates side down the page, with its caption set beside it in
+             the space opposite. Every frame still flips to a second photo on
+             scroll via .turn; the scroll scale grows them rather than shrinking
+             them, so each one opens up as it arrives. -->
+        <div class="sfeer-rows">
+          <figure class="sfeer-row" data-reveal-media>
+            <div class="sfeer-row__media"><div class="sfeer-row__frame">
+              <img src="/assets/img/ig/neon.webp" alt="The neon FUEGO sign glowing above the banquettes" width="828" height="1025" loading="lazy">
+            </div></div>
+            <figcaption class="sfeer-row__cap"><span class="sfeer-row__num">01</span><span class="sfeer-row__title">The room</span><span class="sfeer-row__note">Neon on the back wall, green velvet underneath.</span></figcaption>
+          </figure>
+
+          <figure class="sfeer-row sfeer-row--flip" data-reveal-media>
+            <div class="sfeer-row__media"><div class="sfeer-row__frame">
+              <img src="/assets/img/ig/table.webp" alt="A table of tapas: carpaccio, gambas, corn ribs and a cocktail" width="828" height="1025" loading="lazy">
+            </div></div>
+            <figcaption class="sfeer-row__cap"><span class="sfeer-row__num">02</span><span class="sfeer-row__title">The table</span><span class="sfeer-row__note">Two plates per person, then two more.</span></figcaption>
+          </figure>
+
+          <figure class="sfeer-row" data-reveal-media>
+            <div class="sfeer-row__media"><div class="sfeer-row__frame">
+              <img src="/assets/img/ig/wine.webp" alt="Wine on the green marble table at Fuego" width="828" height="1025" loading="lazy">
+            </div></div>
+            <figcaption class="sfeer-row__cap"><span class="sfeer-row__num">03</span><span class="sfeer-row__title">The bar</span><span class="sfeer-row__note">Cocktails shaken in front of you, all evening.</span></figcaption>
+          </figure>
+
+          <figure class="sfeer-row sfeer-row--flip" data-reveal-media>
+            <div class="sfeer-row__media"><div class="sfeer-row__frame">
+              <img src="/assets/img/img_0657.jpeg" alt="Close-up of the banquette corner under woven pendant lamps" loading="lazy">
+            </div></div>
+            <figcaption class="sfeer-row__cap"><span class="sfeer-row__num">04</span><span class="sfeer-row__title">The corner</span><span class="sfeer-row__note">Woven lamps, planted wall, the quiet table.</span></figcaption>
+          </figure>
+        </div>
+        <div style="margin-top:clamp(2.5rem,6vw,4rem);text-align:center" data-reveal>
+          <a class="cta-slide" href="https://www.instagram.com/tapasbarfuego" target="_blank" rel="noopener">
+            <svg class="cta-slide__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.6" stroke="currentColor" stroke-width="1.6"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg>
+            <span class="line"></span>
+            <span class="cta-slide__text-wrap">
+              <span class="cta-slide__text">See more on Instagram</span>
+              <span class="cta-slide__text is-dup" aria-hidden="true">See more on Instagram</span>
+            </span>
+            <span class="line"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="parallax-break">
+      <img class="parallax-break__img" src="/assets/img/img_0652.jpeg" alt="" role="presentation">
+      <div class="parallax-break__overlay"></div>
+      <div class="parallax-break__content">
+        <p>Real nights, real plates — <em class="accent-i">every table has a story.</em></p>
+      </div>
+    </section>
+
+    <section class="section leafy leafy--photo" id="praktisch" data-grow>
+      <div class="container praktisch-grid">
+        <div class="info-block">
+          <div data-reveal>
+            <p class="eyebrow">Practical</p>
+            <h2 style="margin-top:1.25rem">See you <em class="accent-i">tonight?</em></h2>
+          </div>
+          <div data-reveal>
+            <h3>Address</h3>
+            <p>Bruggestraat 45<br>3841 CM Harderwijk, the Netherlands</p>
+          </div>
+          <div data-reveal>
+            <h3>Open</h3>
+            <p>Every day from 5 pm<br>kitchen open until 10:30 pm</p>
+          </div>
+          <div data-reveal>
+            <h3>Contact</h3>
+            <p><a href="tel:+31341427207">+31 341 427 207</a><br>
+            <a href="mailto:info@fuego-tapasbar.nl">info@fuego-tapasbar.nl</a></p>
+          </div>
+          <div data-reveal>
+            <h3>Parking</h3>
+            <p>A short walk away in the city centre — e.g. the Houtwal and Vuldersbrink garages.</p>
+          </div>
+          <p data-reveal><a class="btn btn-primary" href="/reserveren.html">Book a table</a></p>
+        </div>
+        <div data-reveal-media>
+          <iframe class="map-embed" src="https://www.google.com/maps?q=Bruggestraat+45,+3841+CM+Harderwijk&output=embed" title="Map: Tapasbar Fuego, Bruggestraat 45 Harderwijk" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="ronde-chip" aria-hidden="true"><span class="num">01 / 05</span><span class="label">How it works</span></p>
+  <a class="btn btn-primary reserve-pill" href="/reserveren.html">Book</a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-word">FUEGO<span class="spark">.</span></span>
+          <p>Tapas bar on the Bruggestraat in Harderwijk. All-you-can-eat tapas, fresh cocktails, every evening from 5 pm.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>Bruggestraat 45</li>
+            <li>3841 CM Harderwijk</li>
+            <li><a href="tel:+31341427207">+31 341 427 207</a></li>
+            <li><a href="mailto:info@fuego-tapasbar.nl">info@fuego-tapasbar.nl</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Open</h3>
+          <ul>
+            <li>Mon–Sun from 5 pm</li>
+            <li>Kitchen until 10:30 pm</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Follow us</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/tapasbarfuego" rel="noopener" target="_blank">Instagram</a></li>
+            <li><a href="https://www.facebook.com/Tapasbar-Fuego-169963369818555/" rel="noopener" target="_blank">Facebook</a></li>
+          </ul>
+          <p style="margin-top:1.5rem"><a class="btn btn-primary" href="/reserveren.html">Book now</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Tapasbar Fuego</span>
+        <span><a href="/privacy.html">Privacy</a> · <a href="/nl/" lang="nl" hreflang="nl">Nederlands</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="/js/main.js?v=20260803l" defer></script>
+
+</body>
+</html>

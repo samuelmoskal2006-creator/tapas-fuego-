@@ -1,0 +1,1655 @@
+/* ==========================================================================
+   FUEGO TAPASBAR — main.css
+   Tokens per PROJECT-SPEC.md §3.2–3.3. Mobile-first.
+   ========================================================================== */
+
+:root {
+  --crema: #FBF7EC;
+  --crema-deep: #F3EDDC;
+  --houtskool: #191512;
+  --houtskool-soft: #2A241E;
+  --fuego: #F7C600;
+  --chili: #D6402A;
+  --chili-btn: #C3321C;   /* AA-safe variant for anything carrying a text label */
+  --chili-text: #B93622; /* AA on crema at body size */
+  --olijf: #5F7048;
+  --messing: #C3A677;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  /* Faces without a true italic point this at --font-body instead (see fonts.css) */
+  --font-italic: var(--font-display);
+  --display-weight: 560;
+  --display-weight-hero: 500;
+  --display-tracking: -0.015em;
+  --display-vsettings: "opsz" 144, "WONK" 1;
+  --mask-pad: 0.22em;
+
+  --size-display: clamp(2.75rem, 9vw, 6.5rem);
+  --size-h2: clamp(2rem, 5vw, 3.5rem);
+  --size-h3: clamp(1.375rem, 2.5vw, 1.75rem);
+  --size-body: clamp(1rem, 1.1vw, 1.125rem);
+  --size-label: 0.8125rem;
+
+  --space-section: clamp(5rem, 12vw, 10rem);
+  --space-gutter: clamp(1.25rem, 4vw, 4rem);
+  --width-max: 82rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  color: var(--houtskool);
+  background: var(--crema);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; height: auto; }
+a { color: inherit; }
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--chili);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible, .site-header.scrolled :focus-visible { outline-color: var(--fuego); }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 200;
+  background: var(--houtskool); color: var(--crema);
+  padding: 0.75rem 1.25rem; font-weight: 600;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* Off-screen but still announced. Used where a decorative treatment replaces
+   readable text — the traced dish name on the arc, for one. */
+.u-sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--width-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* ---------- Typography helpers ---------- */
+.display, h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking);
+  font-variation-settings: var(--display-vsettings);
+  text-wrap: balance;
+}
+h1 { font-size: var(--size-display); }
+h2 { font-size: var(--size-h2); }
+h3 { font-size: var(--size-h3); font-weight: 500; }
+
+.accent-i {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 380;
+  font-variation-settings: var(--display-vsettings);
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  display: flex; align-items: center; gap: 0.875rem;
+  font-size: var(--size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.eyebrow::before {
+  content: ""; width: 2.5rem; height: 1px;
+  background: var(--messing); flex: none;
+}
+
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.55; max-width: 38em; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.75rem 1.75rem;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+/* Not --chili. The brand red at #D6402A puts the cream label at 4.24:1, under
+   the 4.5:1 floor — the label on the single most important button on the site
+   was the least readable text on it. This shade is two steps darker, still
+   unmistakably the same red, and clears 5.17:1 both for the label and for the
+   button against the page. --chili itself is untouched for non-text uses. */
+.btn-primary { background: var(--chili-btn); color: var(--crema); }
+.btn-primary:hover { background: var(--houtskool); transform: translateY(-2px); }
+.on-dark .btn-primary:hover, .dark-section .btn-primary:hover { background: var(--fuego); color: var(--houtskool); }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-ghost:hover { background: var(--houtskool); border-color: var(--houtskool); color: var(--crema); transform: translateY(-2px); }
+.on-dark .btn-ghost:hover, .dark-section .btn-ghost:hover { background: var(--crema); border-color: var(--crema); color: var(--houtskool); }
+.on-yellow .btn-ghost:hover { background: var(--houtskool); color: var(--fuego); }
+
+.text-link {
+  display: inline-flex; align-items: baseline; gap: 0.4rem;
+  font-weight: 600; color: var(--chili-text); text-decoration: none;
+  border-bottom: 1px solid var(--messing);
+  padding-bottom: 2px;
+  transition: border-color 0.25s, color 0.25s;
+}
+.text-link:hover { border-color: var(--chili); color: var(--houtskool); }
+.dark-section .text-link { color: var(--fuego); }
+.dark-section .text-link:hover { color: var(--crema); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  transition: background-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 4.5rem; max-width: none;
+}
+.site-header.scrolled { background: rgba(25, 21, 18, 0.94); box-shadow: 0 1px 0 rgba(195, 166, 119, 0.25); }
+
+.brand { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; line-height: 1; }
+.brand-word {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.625rem;
+  letter-spacing: 0.02em; font-variation-settings: var(--display-vsettings);
+}
+.brand-word .spark { color: var(--fuego); }
+.brand-tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
+
+.header-on-dark, .site-header.scrolled { color: var(--crema); }
+.header-on-light { color: var(--houtskool); }
+.site-header.scrolled .brand-word .spark { color: var(--fuego); }
+
+.main-nav { display: none; align-items: center; gap: 2rem; }
+.main-nav a:not(.btn) {
+  font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.02em; opacity: 0.9; padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+.main-nav a:not(.btn):hover, .main-nav a[aria-current="page"] { opacity: 1; border-bottom-color: var(--fuego); }
+.lang-switch { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; opacity: 0.8; }
+.lang-switch:hover { opacity: 1; }
+
+.nav-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
+  width: 44px; height: 44px; padding: 10px;
+  background: none; border: 0; cursor: pointer;
+}
+.nav-toggle span { display: block; height: 2px; width: 100%; background: currentColor; transition: transform 0.3s var(--ease-out), opacity 0.3s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--houtskool); color: var(--crema);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-gutter);
+  opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease-out), visibility 0.35s;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu nav { display: grid; gap: 1.25rem; }
+.mobile-menu nav a {
+  font-family: var(--font-display); font-size: clamp(2rem, 9vw, 3rem);
+  font-variation-settings: var(--display-vsettings);
+  text-decoration: none; line-height: 1.1;
+}
+.mobile-menu nav a:hover { color: var(--fuego); }
+.mobile-menu .menu-meta { margin-top: 2.5rem; display: grid; gap: 0.5rem; font-size: 0.9375rem; opacity: 0.85; }
+.mobile-menu .menu-meta a { text-decoration: none; }
+
+@media (min-width: 900px) {
+  .main-nav { display: flex; }
+  .nav-toggle, .mobile-menu { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  color: var(--crema);
+}
+.hero-media { position: absolute; inset: 0; overflow: hidden; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(15, 12, 9, 0.45);
+}
+.hero-inner {
+  position: relative; z-index: 1; width: 100%;
+  padding-block: clamp(6rem, 14vh, 9rem) clamp(3.5rem, 8vh, 6rem);
+}
+.hero .eyebrow { color: var(--fuego); margin-bottom: 1.5rem; }
+.hero .eyebrow::before { background: var(--fuego); }
+.hero h1 { max-width: 9em; }
+.hero-sub { margin-top: 1.75rem; max-width: 30em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+.hero-ctas { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-scrollcue {
+  position: absolute; right: var(--space-gutter); bottom: 2rem; z-index: 1;
+  display: none; align-items: center; gap: 0.75rem;
+  font-size: 0.9375rem; color: var(--crema);
+}
+.hero-scrollcue .line { width: 1px; height: 3rem; background: var(--messing); transform-origin: top; animation: cue 2.4s var(--ease-out) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (min-width: 900px) { .hero-scrollcue { display: flex; } }
+
+/* ---------- Wordmark hero (single edge-to-edge line, corner-anchored UI) ---------- */
+.hero--wordmark { flex-direction: column; align-items: stretch; }
+.hero--wordmark .hero-media::after { background: rgba(15, 12, 9, 0.38); }
+
+.wordmark-wrap {
+  position: relative; z-index: 1; flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(5rem, 12vh, 7rem) var(--space-gutter) 0;
+}
+.wordmark {
+  width: 100%; margin: 0; text-align: center; color: var(--crema);
+  font-size: var(--wordmark-size, 11.4vw);
+  line-height: 0.92; letter-spacing: -0.02em;
+  font-weight: var(--display-weight-hero); font-variation-settings: var(--display-vsettings);
+  white-space: nowrap;
+}
+.wordmark em {
+  font-family: var(--font-italic);
+  font-style: italic; font-weight: 340;
+  font-variation-settings: var(--display-vsettings);
+  letter-spacing: -0.005em;
+}
+/* Let italic descenders (the y) live outside the reveal mask without being clipped */
+.wordmark .line-mask { padding-bottom: var(--mask-pad); margin-bottom: calc(-1 * var(--mask-pad)); }
+.wordmark .ember { color: var(--fuego); }
+
+/* Contrast — enormous caps, tiny italic tail tucked under the right edge */
+/* How much of the available width the fitted wordmark is allowed to take. The
+   script in main.js reads this rather than hard-coding a factor, so the hero's
+   scale is a design decision that lives here with the rest of the type. Two
+   rounds of "smaller" back to back: 0.99 -> 0.79 -> 0.63, each pass roughly
+   -20% of the one before it. */
+.wordmark--contrast { line-height: 0.84; --wordmark-fill: 0.63; }
+.wordmark--contrast .tail {
+  font-size: 0.27em; text-align: right;
+  margin-top: 0.06em; padding-right: 0.04em;
+}
+.wordmark--contrast .tail em { font-weight: 350; }
+@media (max-width: 767px) { .wordmark--contrast .tail { font-size: 0.34em; } }
+
+/* Foot row: CTA bottom-left, facts bottom-right — the reference's corner composition */
+.hero-foot {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1.5rem; flex-wrap: wrap;
+  padding-bottom: clamp(1.75rem, 5vh, 3.25rem);
+}
+.hero-facts {
+  text-align: right; margin-left: auto; max-width: 24ch;
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem); line-height: 1.45;
+}
+.hero-facts .muted { color: rgba(251, 247, 236, 0.62); display: block; }
+.hero-facts strong { font-weight: 600; }
+.hero-facts .price { color: var(--fuego); }
+
+/* Proof sits WITH the price, not on a testimonials page — the hesitation about
+   "is €42.50 all-you-can-eat any good?" happens right here, so the reassurance
+   has to be here too. */
+/* A badge, not a sentence. The rating is the loudest thing in the block so it
+   registers before it is read: display face, near the size of the price it is
+   reassuring you about, with the stars and the count stacked quietly beside it.
+   A hairline rule separates it from the facts above without drawing a box. */
+/* Centred and given room to breathe: the score, the stars and the count sit as
+   three separate beats rather than one tight clump ranged off to one side. */
+.hero-proof {
+  display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  margin: 1.125rem auto 0; padding-top: 1.125rem;
+  border-top: 1px solid rgba(251, 247, 236, 0.22);
+  color: rgba(251, 247, 236, 0.92);
+  text-align: center; text-decoration: none;
+  transition: opacity 0.2s var(--ease-out);
+}
+/* It's a link now — to the business's real Google listing, where the score
+   and count above can actually be checked against. Underline-free like the
+   rest of the hero; opacity is enough of a tell that it responds to touch. */
+.hero-proof:hover, .hero-proof:focus-visible { opacity: 0.82; }
+.hero-proof__score {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-vsettings);
+  font-weight: 600; font-size: clamp(2rem, 3.1vw, 2.75rem);
+  line-height: 0.9; letter-spacing: -0.02em;
+  color: var(--crema);
+}
+.hero-proof__meta { display: grid; gap: 0.375rem; justify-items: center; }
+.hero-proof__stars { display: flex; gap: 0.3125rem; color: var(--fuego); }
+.hero-proof__stars svg { width: 0.875rem; height: 0.875rem; display: block; }
+.hero-proof__count {
+  font-size: 0.8125rem; letter-spacing: 0.02em;
+  color: rgba(251, 247, 236, 0.66);
+}
+/* Deliberately loud. These are placeholder figures, and a dashed warning box is
+   far cheaper than a restaurant publishing a rating it never earned. Delete the
+   data-placeholder attribute once the real numbers are in and this disappears. */
+.hero-proof[data-placeholder] {
+  outline: 2px dashed var(--fuego); outline-offset: 6px;
+}
+/* The facts column is right-aligned; the badge is a block, so it needs pushing
+   over rather than inheriting that alignment as ragged text. */
+/* Centred in the facts column rather than pushed to its right edge. */
+.hero-facts .hero-proof { margin-inline: auto; }
+
+.btn-hero {
+  min-height: 3.5rem; padding: 1rem 2rem; font-size: 1.0625rem;
+  border-radius: 999px;
+}
+.btn-hero .arrow { transition: transform 0.3s var(--ease-out); }
+.btn-hero:hover .arrow { transform: translate(3px, -3px); }
+
+@media (max-width: 767px) {
+  /* Phones never reach the JS fitter (it bails under 768px), so every step the
+     desktop hero takes through --wordmark-fill has to come off this clamp by
+     hand too — otherwise the title shrinks on desktop and stays put on mobile.
+     Two rounds down from the original 3.25/17/5rem, same -20% each time. */
+  .wordmark { white-space: normal; font-size: clamp(2.1rem, 10.9vw, 3.2rem); }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 1.25rem; }
+  .hero-facts { text-align: left; margin-left: 0; max-width: none; }
+  .btn-hero { width: 100%; }
+}
+
+/* line-reveal scaffolding */
+.line-mask { display: block; overflow: hidden; }
+.line-mask > span { display: block; }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--space-section); }
+.section-head { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.section-head .eyebrow { margin-bottom: 1.25rem; color: var(--chili-text); }
+/* The vibe scene follows the yellow dessert, so it takes a breath of fuego in
+   at its top edge — see the scene-bridge note further down. */
+.dark-section {
+  background-color: var(--houtskool); color: var(--crema);
+  background-image: linear-gradient(to bottom, rgba(247, 198, 0, 0.15) 0%, rgba(247, 198, 0, 0) 12%);
+}
+.dark-section .section-head .eyebrow { color: var(--fuego); }
+.dark-section .eyebrow::before { background: var(--fuego); }
+/* Dessert sits between the dark landscape above and the dark vibe below, so it
+   takes a shade of houtskool in from both directions. */
+.yellow-section {
+  background-color: var(--fuego); color: var(--houtskool);
+  background-image:
+    linear-gradient(to bottom, rgba(25, 21, 18, 0.28) 0%, rgba(25, 21, 18, 0) 13%),
+    linear-gradient(to top, rgba(25, 21, 18, 0.28) 0%, rgba(25, 21, 18, 0) 13%);
+}
+.yellow-section .section-head .eyebrow { color: var(--houtskool); }
+.yellow-section .eyebrow::before { background: var(--houtskool); }
+
+/* Concept steps */
+.steps-grid { display: grid; gap: 3rem; }
+@media (min-width: 900px) {
+  .steps-grid { grid-template-columns: 5fr 7fr; gap: var(--space-gutter); align-items: start; }
+  .steps-sticky { position: sticky; top: 7rem; }
+}
+/* A spine, not a row of dividers. The line runs the full height of the list
+   and every number sits on it as a ring — a timeline instead of a stack of
+   horizontally-ruled rows. It threads straight through the circles because
+   .step-num is a fixed-width column, so its centre lands at the same x on
+   every row regardless of how much text sits beside it.
+   Ink values live in the .parchment-sheet block further down — on paper this
+   has to read as drawn, not as a UI component pasted on top. */
+.steps { display: grid; gap: 0; counter-reset: step; position: relative; }
+/* The spine runs centre-of-circle-1 to centre-of-circle-3, so scaling it from
+   the top draws it exactly between the numbers. --line-p is animated by
+   main.js: a pseudo-element cannot be reached from JS, so the progress rides
+   on a custom property the ::before reads. Defaults to 1, which means a fully
+   drawn line whenever the script never runs. */
+.steps::before {
+  content: ""; position: absolute; z-index: 0;
+  top: 1.375rem; bottom: 1.375rem; left: 1.375rem; width: 1px;
+  background: rgba(58, 36, 21, 0.22);
+  transform: scaleY(var(--line-p, 1));
+  transform-origin: top center;
+}
+.step {
+  display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.25rem; align-items: start;
+  padding-block: 1.5rem;
+}
+.step:first-child { padding-top: 0; }
+.step:last-child { padding-bottom: 0; }
+.step-num {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; min-width: 0;
+  border-radius: 50%; border: 1.5px solid var(--olijf);
+  background: var(--crema);
+  font-family: var(--font-display); font-size: 1.125rem; font-weight: 700;
+  font-variation-settings: var(--display-vsettings); color: var(--olijf);
+}
+.step p { max-width: 34em; padding-top: 0.5rem; }
+.step strong { font-weight: 650; }
+.fine-print { margin-top: 2rem; font-size: 0.9375rem; line-height: 1.65; opacity: 0.82; max-width: 52em; }
+
+.price-tag {
+  display: inline-block; margin-top: 1.5rem;
+  font-family: var(--font-display); font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-variation-settings: var(--display-vsettings); line-height: 1;
+}
+.price-tag small { display: block; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem; color: var(--chili-text); }
+
+/* Ronde chapters (photo + dishes) */
+.ronde-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) {
+  .ronde-grid { grid-template-columns: 6fr 5fr; gap: clamp(2rem, 6vw, 6rem); }
+  .ronde-grid.flip .ronde-media { order: 2; }
+}
+.ronde-media { position: relative; }
+.ronde-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ronde-media figcaption {
+  margin-top: 0.75rem; font-size: 0.8125rem; letter-spacing: 0.06em;
+  text-transform: uppercase; opacity: 0.65;
+}
+
+.dish-list { display: grid; }
+.dish {
+  padding-block: 1.125rem; border-top: 1px solid var(--messing);
+  transition: padding-left 0.3s var(--ease-out);
+}
+.dish:last-child { border-bottom: 1px solid var(--messing); }
+.dish-name { display: flex; align-items: baseline; gap: 0.625rem; font-family: var(--font-body); font-size: 1rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+.dish-desc { font-family: var(--font-italic); font-style: italic; font-weight: 380; opacity: 0.85; margin-top: 0.125rem; }
+.dish-price { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (hover: hover) {
+  .dish:hover { padding-left: 0.625rem; border-top-color: var(--chili); }
+}
+.tag-v {
+  flex: none; display: inline-grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--olijf); color: var(--crema);
+  font-size: 0.6875rem; font-weight: 700; text-transform: none;
+}
+.icon-chili { flex: none; width: 0.875rem; height: 0.875rem; color: var(--chili); }
+.dark-section .dish { border-color: rgba(195, 166, 119, 0.4); }
+
+/* ---------- Menu reading ----------
+   A real menu is read down, one line at a time, so the lists arrive that way
+   instead of fading in as a block.
+
+   --line-base holds the whole list back until the photo beside it has finished
+   opening, so the pair reads as ONE movement — image, then words — rather than
+   two effects that happen to fire at the same scroll position. --line-step is
+   shared by every list on the site, so the veggie, meat, cocktail and dessert
+   lists read as the same hand writing them. Change the cadence in one place. */
+.dish-list { --line-step: 85ms; --line-base: 200ms; }
+.js .dish-list .dish { opacity: 0; }
+.js .dish-list.is-reading .dish {
+  animation: dish-line 0.6s var(--ease-out)
+             calc(var(--line-base) + var(--i, 0) * var(--line-step)) both;
+}
+@keyframes dish-line {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ronde-more { margin-top: 2rem; }
+
+/* ---------- Food arc ----------
+   The veggie plates ride an imaginary half-circle. Each sits at the arc's centre
+   point and is pushed out along its own angle, so the set can be swept round by
+   changing one number per item while the pictures stay upright.
+
+   rotate(a) translateY(-r) rotate(-a): the first spin turns the item's frame,
+   the translate pushes it out along that direction, the counter-spin cancels the
+   rotation on the image itself. Radius comes from JS in px — a percentage
+   translate would resolve against the item, not the arc, and collapse it. */
+/* Aspect follows the radius: the arc's drawn height is the radius plus half a
+   plate, so a wider sweep needs a taller box or the top plate clips. */
+.food-arc {
+  position: relative;
+  width: 100%; max-width: 72rem; margin-inline: auto;
+  /* 0.73 radius + 0.19 half-plate = 0.92 of the width. 0.95 rather than
+     exactly that, so the plate at top-dead-centre keeps a little headroom
+     instead of grazing the box edge. */
+  aspect-ratio: 1 / 0.95;
+  --arc-r: 40%;
+}
+/* Only the plate at the top of the arc is in focus. The others are blurred and
+   scaled back in proportion to how far off centre they have turned, which reads
+   as depth of field on a moving carousel — the eye is told where to look
+   instead of being offered six equal circles. --blur and --pop are driven from
+   JS; the resting values here keep it sane if the script never runs. */
+/* Smaller plates on a wider sweep: both push the gaps between them open. At 30%
+   on the old radius neighbouring plates nearly touched at the top of the arc,
+   which read as one clump rather than a row of separate dishes. */
+.food-arc__item {
+  position: absolute; left: 50%; top: 100%;
+  width: 38%; margin: -19% 0 0 -19%;
+  transform: rotate(var(--a, 0deg)) translateY(calc(-1 * var(--arc-r)))
+             rotate(calc(-1 * var(--a, 0deg))) scale(var(--pop, 1));
+  will-change: transform;
+}
+.food-arc__item img {
+  display: block; width: 100%; aspect-ratio: 1;
+  object-fit: cover; border-radius: 50%;
+  box-shadow: 0 12px 28px rgba(25, 21, 18, 0.24);
+  filter: blur(var(--blur, 0px));
+}
+/* The drawn arc line is gone: at this radius the curve is shallow enough that
+   the plates describe it on their own, and the dashed circle read as a stray
+   rule across the scene rather than a path. */
+/* No JS: resting angles, matching the spacing the script uses. */
+.food-arc__item:nth-child(1) { --a: -130deg; }
+.food-arc__item:nth-child(2) { --a: -78deg; }
+.food-arc__item:nth-child(3) { --a: -26deg; }
+.food-arc__item:nth-child(4) { --a: 26deg; }
+.food-arc__item:nth-child(5) { --a: 78deg; }
+.food-arc__item:nth-child(6) { --a: 130deg; }
+/* The box has to clear radius + half a plate at every width, not just on
+   desktop — a stale value here once cropped 45px off the top of the centred
+   plate on a phone. Tracks the desktop ratio with a touch more slack. */
+@media (max-width: 799px) { .food-arc { aspect-ratio: 1 / 0.97; } }
+
+/* ---------- Pinned scene ----------
+   The section holds still while the plates turn through it, so the whole sweep
+   happens without the page moving underneath. Needs to fit the viewport exactly
+   or ScrollTrigger pins something taller than the screen and the bottom is never
+   reachable while pinned. */
+.pinned-scene {
+  min-height: 100svh; height: 100svh;
+  padding-block: clamp(0.75rem, 2.5vh, 1.75rem);
+  display: grid; align-content: center;
+  overflow: hidden;
+}
+/* Round one only: the title sits at the top of the screen rather than
+   vertically centred, so it reads against the open crema field instead of
+   floating in the middle of the frame with the drawn ground band far below. */
+/* Yellow field. Houtskool on fuego clears 11:1, so the heading, the dish name
+   and the link all take the ink colour rather than the cream used elsewhere. */
+.leafy.pinned-scene {
+  align-content: start; padding-top: clamp(2.5rem, 6vh, 4.5rem);
+  background-color: var(--fuego);
+  /* takes the black of the concept scene at the top, hands to the dark
+     landscape of Round two at the bottom */
+  background-image:
+    linear-gradient(to bottom, rgba(25, 21, 18, 0.3) 0%, rgba(25, 21, 18, 0) 14%),
+    linear-gradient(to top, rgba(25, 21, 18, 0.24) 0%, rgba(25, 21, 18, 0) 12%);
+  color: var(--houtskool);
+}
+.leafy.pinned-scene .eyebrow { color: var(--houtskool); }
+.leafy.pinned-scene .eyebrow::before { background: var(--houtskool); }
+.leafy.pinned-scene .text-link { color: var(--houtskool); }
+.leafy.pinned-scene .food-arc__label { color: var(--houtskool); }
+/* Centred over the arc it crowns, not ranged left against it — the plates
+   sweep through a symmetrical half-circle, so a left-aligned heading sat off
+   axis from the one shape the whole scene is built around. */
+.leafy.pinned-scene .section-head { text-align: center; }
+.leafy.pinned-scene .eyebrow { justify-content: center; }
+/* The title is the anchor of this scene, not a label above it — so it is set
+   large and heavy enough to hold the top of the frame against six photographs.
+   Tracking tightens as it grows, or the caps drift apart at display size. */
+.pinned-scene h2 {
+  font-size: clamp(3.5rem, 10.5vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.86; letter-spacing: -0.04em;
+}
+.pinned-scene h2 em { font-weight: 500; }
+/* Air between the heading and the first plate, but not so much that it eats
+   the width the arc could be using — the box is height-constrained here, so
+   every pixel reserved above it comes straight off the plates. */
+.pinned-scene .section-head { margin-bottom: clamp(1.75rem, 4.5vh, 3rem); }
+.pinned-scene .ronde-more { margin-top: clamp(0.5rem, 1.5vh, 1rem); }
+/* The arc is width-driven, so on a short screen it has to be capped by the
+   height left over after the heading and the link — or the pinned section is
+   taller than the viewport and its bottom is unreachable. Two numbers moved:
+   the multiplier tracks the box aspect — 1/0.95 is 1.053. The reserve came
+   down to 17rem alongside the tightened head gap: the box is very tall per
+   unit of width now, so anything held back above it costs the plates directly.
+   17rem still clears the title, the gap and the link at 1280x800. */
+.pinned-scene .food-arc {
+  max-width: min(72rem, calc((100svh - 17rem) * 1.053));
+}
+
+/* The name of whichever plate is sitting at top-dead-centre. It fades in only
+   when one is genuinely centred, so the label always refers to something the
+   eye is already on rather than flickering between neighbours. */
+/* Down in the open middle of the half-circle rather than tucked under the top
+   plate. 0.36 of the radius is close to the centroid of a semicircular area
+   (4r/3pi = 0.42r), so the name reads as sitting at the heart of the shape the
+   plates are travelling around instead of hanging off the one at the top.
+   Still well clear of the plates: the lowest visible one sits at 0.21r with a
+   0.357r radius, and this stays under it in the middle where nothing passes. */
+.food-arc__label {
+  position: absolute; left: 50%; bottom: calc(var(--arc-r) * 0.36);
+  width: 100%; transform: translateX(-50%);
+  margin: 0; text-align: center;
+  font-family: var(--font-display); font-variation-settings: var(--display-vsettings);
+  font-size: clamp(1.5rem, 3vw, 2.625rem); font-weight: 600;
+  line-height: 1.1; letter-spacing: -0.015em;
+  color: var(--houtskool);
+  pointer-events: none;
+}
+/* The name traces itself in: each letter resolves out of blur in turn, so the
+   dish reads as being written under the plate rather than switched on. The
+   cadence lives in the delay below; JS only rebuilds the letters and flips
+   .is-on. The letters are aria-hidden and the plain name is carried by a
+   visually-hidden sibling, or a screen reader announces it one character at a
+   time. */
+.food-arc__label .char {
+  display: inline-block; white-space: pre;
+  opacity: 0; transform: translateY(0.34em); filter: blur(6px);
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    filter 0.4s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 24ms);
+}
+.food-arc__label.is-on .char { opacity: 1; transform: none; filter: blur(0); }
+
+/* ---------- Concept scene ----------
+   Full-bleed black. The class name is a fossil: this section used to be a
+   photographed sheet of parchment, hence .parchment-scene / .parchment-sheet.
+   The texture is gone and the field is houtskool, but the hooks are load-
+   bearing across both languages so the names stay.
+
+   The grain survives the change and flips to `screen` — multiplied over black
+   it had nothing left to darken and simply vanished. */
+/* ---------- Scene bridges ----------
+   Every scene carries a breath of its neighbour's colour at the edge they meet
+   on, so a cut between two full-bleed fields reads as a handover rather than a
+   hard switch. Done as extra background LAYERS rather than pseudo-elements,
+   because most of these sections already spend ::before and ::after on grain,
+   photographs and halftone.
+
+   The running order after the kitchen chapter came out:
+   black -> yellow -> dark photo -> yellow -> dark -> photo -> cream.
+   Each rule below names the colour of the scene on the other side of the seam. */
+.parchment-scene {
+  position: relative;
+  background-color: var(--houtskool);
+  /* hands down to the yellow of Round one */
+  background-image: linear-gradient(to top, rgba(247, 198, 0, 0.16) 0%, rgba(247, 198, 0, 0) 13%);
+  color: var(--crema);
+}
+.parchment-scene::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)'/%3E%3C/svg%3E");
+  opacity: 0.05; mix-blend-mode: screen;
+}
+.parchment-scene > .container { position: relative; z-index: 1; }
+
+/* Content wrapper only. The texture, the grain and the shadow all moved up to
+   .parchment-scene so the paper runs the full width of the section — a card
+   sitting inside the container left cream margins showing down both sides. */
+.parchment-sheet { position: relative; }
+/* Back to the original two-column split now there is width for it. */
+.parchment-sheet .steps-sticky { position: static; }
+
+/* On black the ink browns disappear, so the accents move to fuego and the body
+   copy to crema. Fuego on houtskool clears 11:1, crema 15:1. */
+.parchment-sheet .eyebrow,
+.parchment-sheet .price-tag small { color: var(--fuego); }
+.parchment-sheet .eyebrow::before { background: var(--fuego); }
+.parchment-sheet .fine-print { color: rgba(251, 247, 236, 0.72); }
+
+/* The timeline drawn ON the field, not laid over it: a transparent centre lets
+   the background run straight through each ring, so the numbers read as drawn
+   rather than as opaque discs pasted on top. */
+.parchment-sheet .step-num {
+  background: transparent;
+  border-color: rgba(251, 247, 236, 0.42);
+  color: var(--crema);
+}
+.parchment-sheet .steps::before { background: rgba(251, 247, 236, 0.24); }
+
+/* ---------- Ronde scene: full-bleed landscape + frosted menu card ----------
+   The photo carries the whole section instead of sitting in a column next to
+   the list, and the dishes read off a frosted pane laid over it. Image comes
+   from --ground-img set inline on the section; if it is missing you get flat
+   crema-deep, which is still a legible section rather than a broken one. */
+.ronde-scene {
+  position: relative; overflow: hidden;
+  min-height: 100svh;
+  display: grid; align-content: center;
+  color: #000;
+}
+/* Photo + a full-screen white wash stacked in one layer. The wash used to be a
+   small radial on the menu block; it now spans the whole scene, graduated so it
+   is strongest through the middle band where the text sits and eases off top and
+   bottom, which keeps the sky and the grass breathing at the edges. */
+/* The scrim is DARK now, because the type is white. A white veil under white
+   text would erase it — the two have to move in opposite directions. Kept
+   lighter at the top and bottom edges so the sky and the grass still read as
+   photograph rather than going uniformly murky. */
+/* The scrim follows the type. The title sits up top and the menu sits along
+   the bottom, so the dark is heaviest at those two edges and eases off through
+   the middle — the horizon stays the part left alone.
+
+   Recoloured toward a painterly Van Gogh grade rather than a neutral scrim:
+   cool Prussian-blue night at the edges, a warm ochre lantern-glow through the
+   middle where the horizon sits, plus a coarse canvas-texture noise layer.
+   Still a colour GRADE, not an illustration — the real photo stays underneath
+   and legible, only pushed the way a painter would push it. */
+.ronde-scene::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background-color: var(--houtskool);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.09' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23c)'/%3E%3C/svg%3E"),
+    /* scene bridges: yellow above (Round one) and yellow below (dessert) */
+    linear-gradient(to bottom, rgba(247, 198, 0, 0.2) 0%, rgba(247, 198, 0, 0) 11%),
+    linear-gradient(to top, rgba(247, 198, 0, 0.2) 0%, rgba(247, 198, 0, 0) 11%),
+    radial-gradient(ellipse 60% 42% at 50% 52%, rgba(247, 198, 0, 0.34) 0%, rgba(247, 198, 0, 0) 72%),
+    linear-gradient(180deg,
+        rgba(25, 21, 18, 0.78) 0%,
+        rgba(25, 21, 18, 0.54) 22%,
+        rgba(90, 68, 40, 0.24) 46%,
+        rgba(25, 21, 18, 0.54) 74%,
+        rgba(25, 21, 18, 0.82) 100%),
+    var(--ground-img);
+  /* Six layers, so all three lists carry six entries — they cycle when short,
+     which would have handed the photograph `overlay` instead of `normal`.
+     Order top to bottom: noise, bridge, bridge, glow, grade, photo. */
+  background-size: 260px 260px, cover, cover, cover, cover, cover;
+  background-position: center, center, center, center, center, center;
+  background-blend-mode: soft-light, normal, normal, overlay, multiply, normal;
+}
+/* Film grain. Sits above the photo but below the content, and `overlay` keeps
+   it from flattening the image the way a plain white veil would. Decorative
+   only, so it never touches contrast on the text. */
+/* Print screen: a halftone dot grid over film grain, multiplied down onto the
+   photo. This is what gives the section the risograph feel of the reference
+   rather than looking like a plain photograph with text on it. Sits under the
+   content layer, so it only ever darkens the backdrop — which helps the white
+   type rather than hurting it. */
+.ronde-scene::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(42, 31, 18, 0.55) 0.8px, transparent 1.25px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 5px 5px, 140px 140px;
+  opacity: 0.3; mix-blend-mode: multiply;
+}
+
+/* ---------- Poster marginalia ----------
+   The little crosses that punctuate the corners of the land & sea scene. The
+   italic asides that used to sit alongside them are gone — four scattered
+   phrases competing with the dish names was more voice than the scene needed. */
+.poster-cross {
+  position: absolute; z-index: 3; pointer-events: none;
+  left: var(--x); top: var(--y);
+  width: clamp(14px, 1.5vw, 22px); height: auto;
+  color: rgba(251, 247, 236, 0.55);
+}
+/* Only once there is room at the edges for them. */
+@media (max-width: 1099px) { .poster-cross { display: none; } }
+
+/* Top and bottom, not the middle. The photograph has a wide empty sky and a
+   quiet strip of ground; the title takes the sky and the menu takes the floor,
+   which leaves the horizon uncovered instead of parking a block of text across
+   the most interesting part of the frame. */
+/* Asymmetric on purpose: the title keeps its generous run of sky above it,
+   while the menu sits close to the bottom edge rather than floating a screen-
+   tenth clear of it. */
+.ronde-scene > .container {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: clamp(2rem, 6vh, 4.5rem);
+  padding-block: clamp(4.5rem, 10vh, 7.5rem) clamp(1.75rem, 4vh, 3rem);
+}
+/* The container is the only in-flow child (notes and fish are absolute), so
+   stretching the row hands it the full 100svh to distribute between the title
+   and the menu. Section padding moves onto the container itself, or the two
+   would stack and push the scene past a screenful. */
+.ronde-scene { color: var(--crema); align-content: stretch; padding-block: 0; }
+/* Off the axis, not on it. The title sits a little left of centre up top and
+   the menu a little right of centre down at the floor, so the two read as
+   opposite corners of a diagonal rather than as one stacked column. Nudged
+   rather than jammed into the corners — the photograph still needs its middle. */
+/* Back on the centre axis, both halves. NB the measure is in rem, not ch —
+   `ch` here resolves against the block's own inherited 16px body size, not the
+   90px heading inside it, which once squeezed the title onto five lines. */
+.ronde-scene .section-head {
+  text-align: center; margin-bottom: 0;
+  margin-inline: auto; max-width: 40rem;
+}
+.ronde-scene .eyebrow { color: var(--crema); justify-content: center; }
+.ronde-scene .eyebrow::before { background: var(--crema); }
+
+/* No panel — a haze. A radial wash that fades to nothing before it reaches any
+   boundary, so there is no card, no border and no visible edge anywhere; it just
+   quietly lifts the text off the busiest part of the photo. Deliberately NOT
+   backdrop-filter: that clips to the element box and would draw the hard edge
+   this is meant to avoid. */
+/* No background of its own any more — the wash moved up to .ronde-scene::before
+   so it covers the whole screen. This just holds the measure. */
+/* Pulled in and pulled down. The menu used to run the full 76rem with generous
+   padding, which spread six short dishes across the whole screen and left the
+   type competing with the landscape for the middle of the frame. Narrower
+   measure + tighter padding gathers the three columns into one compact block
+   that sits along the bottom edge, where the scrim is heaviest anyway. */
+/* Centred under the title it belongs to. */
+.scene-menu {
+  max-width: 72rem; margin-inline: auto;
+  padding: clamp(0.5rem, 1.5vw, 1rem) 0 0;
+}
+
+/* Three columns across the full width — two rows of three for the six dishes.
+   Rules are dropped; the type carries the composition. */
+/* Every column gets real space now, not just a hairline between them, and the
+   rows are pushed much further apart so each dish sits on its own. */
+.scene-menu .dish-list { gap: 0 clamp(2.5rem, 5.5vw, 5.5rem); }
+@media (min-width: 900px) {
+  .scene-menu .dish-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 620px) and (max-width: 899px) {
+  .scene-menu .dish-list { grid-template-columns: repeat(2, 1fr); }
+}
+.scene-menu .dish,
+.scene-menu .dish:last-child { border: 0; padding-block: clamp(1rem, 2.8vh, 1.9rem); }
+.scene-menu .dish:hover { padding-left: 0; }
+
+/* Alignment is owned by .section-head above, not here, or the two fight.
+   Fraunces, the site's own display face — this scene used to bring in Playfair
+   Display just for itself, which meant a whole extra family downloaded to set
+   eight lines and a voice the rest of the page never speaks in. The same
+   contrast comes out of Fraunces' optical size and WONK axis, and the <em>
+   still has a true italic to fall back on. */
+.ronde-scene h2 {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-vsettings);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 0.96; letter-spacing: -0.03em;
+  color: var(--crema);
+}
+/* Broken onto its own line, so the heading reads as two stacked parts the way
+   the reference sets its titles — upright first half, italic second. */
+.ronde-scene h2 em {
+  display: block;
+  font-family: var(--font-italic);
+  font-style: italic; font-weight: 400;
+}
+/* Same family, so the section speaks in one voice. The names take a heavier
+   weight and a little tracking back to hold their own against the photograph. */
+.scene-menu .dish-name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-vsettings);
+  font-weight: 600; text-transform: lowercase; letter-spacing: 0.005em;
+  font-size: clamp(1.25rem, 1.65vw, 1.6875rem);
+  color: #fff;
+}
+/* Was Great Vibes. A formal script carrying the ingredient lines is exactly the
+   "decorative body text" the checklist flags as weak — it reads slowly, and at
+   this size over a photograph it was the hardest text on the page. The display
+   italic keeps the handwritten feel while staying a text face, and it is one of
+   the two families the site already uses rather than a fourth. */
+/* Held back so the ingredient lines settle into the photograph rather than
+   sitting on top of it — the dish names carry the reading, these are the
+   quieter second voice. 0.78 white over the bottom of the scrim (rgba 18,14,9
+   at 0.74) still clears ~7:1, so "quiet" here is a tonal choice, not a
+   legibility compromise. */
+.scene-menu .dish-desc {
+  font-family: var(--font-italic);
+  font-style: italic; font-weight: 400;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.45; margin-top: 0.25rem;
+  color: rgba(255, 255, 255, 0.78); opacity: 1;
+}
+.scene-menu .ronde-more { text-align: center; margin-top: clamp(1.25rem, 3vh, 2rem); }
+/* Fuego yellow manages only 3.49:1 against the brightest part of the photo
+   under this scrim. Crema clears 5.25:1; the underline keeps it reading as a
+   link now that colour alone no longer distinguishes it. */
+.scene-menu .text-link { color: var(--crema); text-decoration: underline; text-underline-offset: 0.3em; }
+
+
+/* Dessert (yellow) */
+.dessert-inner { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .dessert-inner { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; } }
+/* Line-art cake — now the only image in this section, so it carries it alone
+   rather than sharing the column with a photo. Houtskool ink on the yellow
+   field, same doodle language as the poster-cross marks on round two.
+   Undrawn by default (a plain solid-stroke cake) so it is never invisible if
+   JS never runs; main.js measures each shape's real perimeter and only then
+   hides it behind its own dasharray, ready to draw in on scroll.
+
+   Stroke came down from 7 to 4.5 when the drawing gained its tiers, drips and
+   piping: at the old weight the finer strokes touched and the detail closed up
+   into a blob at display size. */
+.cake-draw { max-width: 19rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0; color: var(--houtskool); }
+.cake-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cake-draw path, .cake-draw rect, .cake-draw circle, .cake-draw ellipse {
+  fill: none; stroke: currentColor;
+  stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.yellow-section .dish { border-color: rgba(25, 21, 18, 0.35); }
+.yellow-section .dish:hover { border-top-color: var(--houtskool); }
+
+/* Praktisch */
+.praktisch-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .praktisch-grid { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); } }
+.info-block { display: grid; gap: 1.75rem; align-content: start; }
+.info-block h3 { margin-bottom: 0.375rem; }
+.info-block a { color: var(--chili-text); text-decoration: none; font-weight: 600; }
+.info-block a:hover { text-decoration: underline; }
+.map-embed { width: 100%; aspect-ratio: 4 / 3; border: 0; filter: saturate(0.85); }
+@media (min-width: 900px) { .map-embed { aspect-ratio: 16 / 10; } }
+
+/* ---------- Menukaart page ---------- */
+.page-hero { padding-top: clamp(8rem, 18vh, 11rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.page-hero .eyebrow { color: var(--chili-text); margin-bottom: 1.25rem; }
+.page-hero p { margin-top: 1.5rem; }
+
+.rules-band { background: var(--houtskool); color: var(--crema); padding-block: clamp(2.5rem, 6vw, 4rem); }
+.rules-band .rules-grid { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .rules-band .rules-grid { grid-template-columns: auto 1fr; gap: 4rem; align-items: center; } }
+.rules-band .price-tag small { color: var(--fuego); }
+.rules-list { display: grid; gap: 0.625rem; font-size: 0.9375rem; max-width: 46em; }
+.rules-list li { padding-left: 1.375rem; position: relative; }
+.rules-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 1px; background: var(--fuego); }
+
+.menu-nav {
+  position: sticky; top: 4.5rem; z-index: 50;
+  background: var(--crema); border-bottom: 1px solid var(--messing);
+}
+.menu-nav ul {
+  display: flex; gap: 0.375rem; overflow-x: auto;
+  padding-block: 0.75rem; scrollbar-width: none;
+}
+.menu-nav ul::-webkit-scrollbar { display: none; }
+.menu-nav a {
+  /* inline-flex + min-height keeps the chip on the 44px tap-target floor;
+     padding alone left it at 40px */
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: 0.5rem 1.125rem; white-space: nowrap;
+  font-size: 0.875rem; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; border-radius: 999px;
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+}
+.menu-nav a:hover { border-color: var(--houtskool); }
+.menu-nav a.active { background: var(--houtskool); color: var(--fuego); }
+
+.menu-section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 9rem; }
+.menu-section + .menu-section { border-top: 1px solid var(--messing); }
+.menu-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.menu-section-head .count { font-size: var(--size-label); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--chili-text); }
+.menu-columns { display: grid; gap: 0 3.5rem; }
+@media (min-width: 900px) { .menu-columns { grid-template-columns: 1fr 1fr; } }
+
+.specials-note {
+  margin-top: 3rem; padding: 1.5rem 1.75rem;
+  border: 1px dashed var(--messing);
+  display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap;
+}
+.specials-note .accent-i { font-size: 1.375rem; }
+
+.allergen-note { background: var(--crema-deep); border-top: 1px solid var(--messing); padding-block: clamp(2.5rem, 6vw, 4rem); }
+.allergen-note p { max-width: 52em; }
+
+/* ---------- Menu: photo cards (live menu layout) ----------
+   Photographed dishes get an image block; the rest stay compact text cards
+   with a brass rule, so a partly-photographed menu reads as a deliberate
+   mix rather than a grid of empty boxes. */
+/* multi-column rather than grid: photo cards and text cards are different
+   heights, and columns pack them tightly instead of leaving ragged rows */
+html[data-menu="cards"] .menu-columns {
+  display: block; column-count: 1; column-gap: clamp(0.75rem, 1.8vw, 1.25rem);
+}
+@media (min-width: 560px) { html[data-menu="cards"] .menu-columns { column-count: 2; } }
+@media (min-width: 860px) { html[data-menu="cards"] .menu-columns { column-count: 3; } }
+@media (min-width: 1200px) { html[data-menu="cards"] .menu-columns { column-count: 4; } }
+html[data-menu="cards"] .dish-list { display: contents; }
+html[data-menu="cards"] .dish {
+  border: 0; padding: 0; display: flex; flex-direction: column;
+  background: var(--crema-deep); border-radius: 2px; overflow: hidden;
+  transition: transform 0.4s var(--ease-out);
+  break-inside: avoid; margin-bottom: clamp(0.75rem, 1.8vw, 1.25rem);
+}
+html[data-menu="cards"] .dish:hover { transform: translateY(-3px); }
+html[data-menu="cards"] .dish[data-photo]::before {
+  content: ""; display: block; aspect-ratio: 5 / 4;
+  background-size: cover; background-position: center;
+  background-color: var(--houtskool); background-image: var(--dish-photo);
+}
+html[data-menu="cards"] .dish:not([data-photo]) {
+  border-top: 2px solid var(--messing); background: transparent;
+}
+html[data-menu="cards"] .dish-name { padding: 0.625rem 0.75rem 0; font-size: 0.8125rem; }
+html[data-menu="cards"] .dish-desc { padding: 0.0625rem 0.75rem 0.75rem; font-size: 0.875rem; }
+html[data-menu="cards"] .dish:not([data-photo]) .dish-name,
+html[data-menu="cards"] .dish:not([data-photo]) .dish-desc { padding-left: 0; padding-right: 0; }
+html[data-menu="cards"] .dish-price { margin-left: auto; }
+html[data-menu="cards"] .yellow-section .dish,
+html[data-menu="cards"] .dark-section .dish { background: rgba(0, 0, 0, 0.15); }
+
+/* ---------- Stacked-letter title reveal (one signature moment, used once) ---------- */
+.title-stack {
+  display: block; text-align: center;
+  font-family: var(--font-display); font-weight: var(--display-weight);
+  font-variation-settings: var(--display-vsettings);
+  font-size: clamp(3rem, 11vw, 7.5rem); line-height: 1.05; letter-spacing: -0.02em;
+}
+.title-stack .char { display: inline-block; }
+
+/* Sliding-duplicate-text CTA — used once, for the Instagram link.
+   Given real presence: the glyph sits above it, the type runs at display size
+   in the site's serif, and the rules stretch out either side, so it reads as a
+   destination at the end of the section rather than a caption. */
+.cta-slide {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center;
+  text-decoration: none; color: inherit;
+  font-family: var(--font-display); font-variation-settings: var(--display-vsettings);
+  font-weight: 600; letter-spacing: -0.01em; text-transform: none;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+.cta-slide .line { width: 100%; height: 1px; background: currentColor; opacity: 0.4; }
+.cta-slide__text-wrap {
+  position: relative; height: 1.3em; overflow: hidden;
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+  min-width: min(22rem, 80vw); text-align: center;
+}
+/* The mark, drawn rather than fetched — one more request for a 24px glyph is
+   not worth it, and this way it inherits currentColor with everything else. */
+.cta-slide__mark {
+  width: clamp(2rem, 4vw, 2.75rem); height: auto;
+  margin-bottom: 0.5rem; color: var(--fuego);
+}
+.cta-slide:hover .cta-slide__mark, .cta-slide:focus-visible .cta-slide__mark {
+  transform: scale(1.08);
+}
+.cta-slide__mark { transition: transform 0.4s var(--ease-out); }
+.cta-slide__text { display: block; transition: transform 0.5s var(--ease-out); }
+.cta-slide__text.is-dup { position: absolute; inset: 0; transform: translateY(100%); }
+.cta-slide:hover .cta-slide__text:not(.is-dup), .cta-slide:focus-visible .cta-slide__text:not(.is-dup) { transform: translateY(-100%); }
+.cta-slide:hover .cta-slide__text.is-dup, .cta-slide:focus-visible .cta-slide__text.is-dup { transform: translateY(0); }
+
+/* ---------- Parallax break (desaturated photo warms into color on scroll) ---------- */
+.parallax-break { position: relative; height: 68vh; min-height: 24rem; overflow: hidden; }
+.parallax-break__img { position: absolute; inset: -8% -8%; width: 116%; height: 116%; object-fit: cover; }
+.parallax-break__overlay { position: absolute; inset: 0; background: rgba(15, 12, 9, 0.32); }
+.parallax-break__content {
+  position: relative; z-index: 1; height: 100%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--crema); padding-inline: var(--space-gutter);
+}
+.parallax-break__content p {
+  font-family: var(--font-display); font-style: italic; font-variation-settings: var(--display-vsettings);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem); max-width: 22ch; line-height: 1.2;
+}
+/* main.js wraps each word so the line can write itself in. inline-block is what
+   makes the words transformable; the whitespace between them stays as real text
+   nodes, so the line still wraps normally. */
+.parallax-break__content .word { display: inline-block; }
+
+/* ---------- Reserveren page ---------- */
+.reserve-grid { display: grid; gap: 3rem; }
+@media (min-width: 900px) { .reserve-grid { grid-template-columns: 7fr 5fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; } }
+.widget-panel { border: 1px solid var(--messing); padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; min-height: 24rem; }
+.contact-cards { display: grid; gap: 1.25rem; }
+.contact-card { border-top: 1px solid var(--messing); padding-top: 1.25rem; }
+.contact-card h3 { margin-bottom: 0.375rem; }
+.contact-card a { color: var(--chili-text); font-weight: 600; text-decoration: none; }
+.contact-card a:hover { text-decoration: underline; }
+.reserve-photo img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+
+/* ---------- Find us: overhead photo + click-to-reveal map + info card ----------
+   The iframe's `src` stays empty until the graphic is clicked (data-src holds
+   the real URL) — Google Maps is heavy third-party weight we don't ask every
+   visitor to pay for just to see a hand-drawn pin. */
+.find-us__photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 2px; }
+@media (max-width: 767px) { .find-us__photo img { aspect-ratio: 4 / 3; } }
+.find-us__grid { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
+@media (min-width: 800px) { .find-us__grid { grid-template-columns: 3fr 2fr; gap: clamp(1.5rem, 4vw, 3rem); } }
+
+.find-us__map { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--messing); overflow: hidden; }
+@media (min-width: 900px) { .find-us__map { aspect-ratio: 16 / 10; } }
+.find-us__map-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.85); }
+.find-us__map-graphic {
+  position: absolute; inset: 0; z-index: 1; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: var(--crema-deep); border: 0; cursor: pointer;
+  opacity: 1; transition: opacity 0.5s var(--ease-out);
+}
+.find-us__map.is-active .find-us__map-graphic { opacity: 0; pointer-events: none; }
+.find-us__map-pin { width: clamp(2.25rem, 5vw, 3rem); height: auto; color: var(--chili); }
+.find-us__map-label {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: var(--size-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--houtskool);
+}
+.find-us__map-label .arrow { transition: transform 0.3s var(--ease-out); }
+.find-us__map-graphic:hover .arrow { transform: translate(3px, -3px); }
+
+.find-us__card { border: 1px solid var(--messing); padding: clamp(1.5rem, 4vw, 2.25rem); display: grid; gap: 1.5rem; align-content: start; }
+.find-us__card h3 { margin-bottom: 0.375rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--houtskool); color: var(--crema); padding-block: clamp(3.5rem, 8vw, 5.5rem) 2rem; }
+.footer-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 3rem; } }
+.footer-brand .brand-word { font-size: 2.25rem; }
+.footer-brand p { margin-top: 0.75rem; max-width: 24em; opacity: 0.8; font-size: 0.9375rem; }
+.site-footer h3 { font-family: var(--font-body); font-size: var(--size-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fuego); margin-bottom: 1rem; }
+.site-footer ul { display: grid; gap: 0.5rem; font-size: 0.9375rem; }
+.site-footer ul a { text-decoration: none; opacity: 0.85; }
+.site-footer ul a:hover { opacity: 1; color: var(--fuego); }
+.footer-bottom {
+  margin-top: 3.5rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(195, 166, 119, 0.3);
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  font-size: 0.8125rem; opacity: 0.7;
+}
+.footer-bottom a { text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+/* ---------- Fixed UI: ronde chip + mobile reserve pill ---------- */
+.ronde-chip {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 60;
+  display: none; align-items: baseline; gap: 0.625rem;
+  background: var(--houtskool); color: var(--crema);
+  border: 1px solid var(--messing);
+  padding: 0.5rem 1rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.ronde-chip .num { color: var(--fuego); font-variant-numeric: tabular-nums; }
+.ronde-chip.visible { opacity: 1; transform: none; }
+@media (min-width: 768px) { .ronde-chip { display: inline-flex; } }
+
+.reserve-pill {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  box-shadow: 0 8px 24px rgba(25, 21, 18, 0.35);
+}
+.reserve-pill.visible { opacity: 1; transform: none; pointer-events: auto; }
+@media (min-width: 900px) { .reserve-pill { display: none; } }
+
+/* ---------- Lateral scene entrances ----------
+   Chapters arrive from the side rather than rising from below, alternating
+   direction so the journey reads as a pan across a room instead of a stack of
+   blocks. The travel is on the section's content only — backdrops, planting and
+   the pinned arc all stay put, so nothing fights the ScrollTrigger pin.
+
+   `clip` rather than `hidden`: hidden would make each section a scroll
+   container, which kills position:sticky inside it and invites a stray
+   horizontal scrollbar. clip just cuts the overflow. */
+[data-slide] { overflow-x: clip; }
+.js [data-slide] > .container { will-change: transform; }
+
+/* Inside a sliding chapter the per-element reveals drop their vertical lift and
+   become a plain fade. One movement per scene — the lateral one — instead of
+   every child arriving on its own separate path. */
+.js [data-slide] [data-reveal] { transform: none; }
+
+/* ---------- Blend (JS adds .blended) ----------
+   The catch-all entrance. Everything that carries its own animation — a reveal,
+   a drawn figure, a dish row — is left alone; this is for the things that had
+   none and simply appeared, chiefly the footer. Opacity only, no movement, so
+   it reads as blending in rather than as one more thing sliding about. */
+.js [data-blend] { opacity: 0; }
+.js [data-blend].blended {
+  opacity: 1;
+  transition: opacity 1s var(--ease-out) var(--blend-delay, 0s);
+}
+
+/* ---------- Reveal (JS adds .revealed) ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+.js [data-reveal].revealed { opacity: 1; transform: none; transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+.js [data-reveal-media] { clip-path: inset(0 0 100% 0); }
+.js [data-reveal-media].revealed { clip-path: inset(0 0 0% 0); transition: clip-path 1.1s var(--ease-out); }
+
+/* ==========================================================================
+   SFEER ROWS — the vibe section's image composition
+   Four rooms, four rows. Each photo owns the frame for its row and alternates
+   side down the page, with the caption set in the space opposite. A taller,
+   slower section than the crossing pairs it replaces: each picture gets read
+   on its own instead of competing with the one overlapping it.
+
+   main.js adds a
+   scroll-scrubbed scale that GROWS each frame as it passes, pivoting on the
+   edge the picture is ranged against so it opens into the free space rather
+   than out through the section.
+   ========================================================================== */
+.sfeer-rows {
+  display: grid; gap: clamp(3.5rem, 11vh, 8rem);
+  margin-top: clamp(2.5rem, 7vw, 4.5rem);
+}
+.sfeer-row {
+  margin: 0; display: grid; gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+}
+@media (min-width: 800px) {
+  .sfeer-row { grid-template-columns: 7fr 5fr; }
+  /* The caption crosses to the other side and the photo follows it, so the
+     eye zig-zags down the column instead of running a straight edge. */
+  .sfeer-row--flip .sfeer-row__media { order: 2; }
+  .sfeer-row--flip .sfeer-row__cap { order: 1; text-align: right; }
+}
+/* Held under full width so the scroll scale has somewhere to grow into. */
+.sfeer-row__media { width: 82%; }
+.sfeer-row--flip .sfeer-row__media { margin-left: auto; }
+.sfeer-row__media .sfeer-row__frame { aspect-ratio: 4 / 3; }
+.sfeer-row:nth-child(even) .sfeer-row__media .sfeer-row__frame { aspect-ratio: 3 / 4; }
+
+.sfeer-row__cap { display: grid; gap: 0.5rem; align-content: center; }
+.sfeer-row__num {
+  font-family: var(--font-body); font-size: var(--size-label);
+  font-weight: 600; letter-spacing: 0.18em; color: var(--fuego);
+}
+.sfeer-row__title {
+  font-family: var(--font-display); font-variation-settings: var(--display-vsettings);
+  font-weight: 600; font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1; letter-spacing: -0.02em; color: var(--crema);
+}
+.sfeer-row__note {
+  font-family: var(--font-italic); font-style: italic;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.45; max-width: 24ch;
+  color: rgba(251, 247, 236, 0.66);
+}
+.sfeer-row--flip .sfeer-row__note { margin-left: auto; }
+
+@media (max-width: 799px) {
+  /* One column: photo then caption, no flipping. Ranged left throughout so the
+     growth direction is the same for every row. Width stays at 82% rather than
+     filling the column — at 100% the 1.2 scale pushed the picture a fifth of
+     its width past the container, and there is no opposite side to grow into
+     once the rows stop alternating. */
+  /* .sfeer-row--flip .sfeer-row__media out-specifies a bare .sfeer-row__media,
+     so the flip rows have to be named here too — otherwise they keep the
+     desktop margin-left:auto, sit against the right edge, and grow straight
+     through it since their origin is the left edge at this width. */
+  .sfeer-row__media,
+  .sfeer-row--flip .sfeer-row__media { width: 82%; margin-left: 0; }
+  .sfeer-row--flip .sfeer-row__cap { text-align: left; }
+  .sfeer-row--flip .sfeer-row__note { margin-left: 0; }
+}
+
+/* The photo frame. The 3D flip that used to live here is gone — each frame
+   now simply holds its one picture, so there is no second face, no perspective
+   and no rotation. */
+.sfeer-row__frame { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+.sfeer-row__frame img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: 2px;
+}
+
+/* ==========================================================================
+   INTRO OVERLAY — first visit per session only
+   Six watercolour dishes orbit the wordmark while a progress line runs.
+
+   Default is display:none. It is only revealed when the inline script in
+   <head> adds html.intro-active, so a visitor with JS off or broken NEVER
+   gets trapped behind an overlay that nothing can dismiss.
+   ========================================================================== */
+.intro { display: none; }
+
+html.intro-active .intro {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; align-content: center; justify-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  background: var(--crema);
+  opacity: 1;
+  transition: opacity 0.6s var(--ease-out);
+}
+/* the page must not scroll underneath the overlay */
+html.intro-active body { overflow: hidden; }
+
+.intro.is-leaving { opacity: 0; pointer-events: none; }
+
+/* The clip fills the overlay. `cover` while the viewport is landscape, where a
+   16:9 frame nearly matches it anyway and any crop is slight — but `contain`
+   the moment it goes portrait, because there cover would throw away most of the
+   frame. Background behind it matches the overlay, so the letterbox on a phone
+   reads as intentional margin rather than black bars. */
+.intro__video {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  background: var(--crema);
+}
+@media (orientation: portrait) { .intro__video { object-fit: contain; } }
+/* progress bar and escape hatch ride above the clip */
+.intro__bar { position: relative; z-index: 1; }
+.intro__skip { z-index: 1; }
+
+.intro__orbit {
+  position: relative;
+  width: min(72vw, 24rem);
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.intro__item {
+  position: absolute; top: 50%; left: 50%;
+  /* Cap BOTH axes and let object-fit reconcile them. The bowl photos are all
+     roughly 460x300, but the cap stays because it is what stops an odd aspect
+     from towering over the ring and colliding with the wordmark. */
+  width: 24%; height: auto; max-height: 20%;
+  object-fit: contain;
+  margin: -10% 0 0 -12%;            /* centre before JS transforms it */
+  will-change: transform;
+  filter: drop-shadow(0 10px 18px rgba(25, 21, 18, 0.20));
+  /* The source photos fade to a pale table backdrop, not true transparency, so
+     the plate edge needs hiding. An ELLIPSE sized to the box, not the earlier
+     `closest-side` circle: these frames are ~3:2, so a circle's radius was half
+     the height and it bit chunks out of the left and right of every dish. */
+  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 97%);
+  mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 97%);
+}
+.intro__mark {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-vsettings);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  letter-spacing: var(--display-tracking);
+  color: var(--houtskool);
+}
+.intro__mark .spark { color: var(--fuego); }
+.intro__tag {
+  font-size: var(--size-label); font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--chili-text);
+}
+.intro__bar {
+  width: min(60vw, 11rem); height: 2px;
+  background: rgba(25, 21, 18, 0.14); overflow: hidden;
+}
+.intro__bar > span {
+  display: block; height: 100%; width: 0;
+  background: var(--chili);
+  animation: intro-fill var(--intro-ms, 4000ms) linear forwards;
+}
+@keyframes intro-fill { from { width: 0; } to { width: 100%; } }
+
+.intro__skip {
+  position: absolute; right: 1rem; bottom: 1rem;
+  min-height: 2.75rem; padding: 0.5rem 1.125rem;
+  background: none; border: 1px solid var(--messing); border-radius: 999px;
+  font-family: var(--font-body); font-size: var(--size-label);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--houtskool-soft); cursor: pointer;
+}
+.intro__skip:hover { border-color: var(--houtskool); color: var(--houtskool); }
+
+/* Scent particles — soft blurred motes drifting up past the bowls, on a loop */
+.intro__particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.intro__particles span {
+  position: absolute; bottom: 40%; left: 50%;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 198, 0, 0.55), rgba(247, 198, 0, 0) 72%);
+  filter: blur(2.5px);
+  opacity: 0;
+  animation: intro-particle 5.5s ease-in infinite;
+}
+.intro__particles span:nth-child(1) { margin-left: -9rem; animation-delay: 0.2s; animation-duration: 5s; }
+.intro__particles span:nth-child(2) { margin-left: -4.5rem; animation-delay: 1.6s; animation-duration: 6.2s; width: 6px; height: 6px; }
+.intro__particles span:nth-child(3) { margin-left: -1rem; animation-delay: 0.9s; animation-duration: 5.6s; }
+.intro__particles span:nth-child(4) { margin-left: 2.5rem; animation-delay: 2.3s; animation-duration: 6.6s; width: 7px; height: 7px; }
+.intro__particles span:nth-child(5) { margin-left: 6rem; animation-delay: 0.5s; animation-duration: 5.3s; }
+.intro__particles span:nth-child(6) { margin-left: 9.5rem; animation-delay: 1.9s; animation-duration: 6s; width: 6px; height: 6px; }
+@keyframes intro-particle {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  18% { opacity: 0.75; }
+  100% { transform: translateY(-16rem) translateX(0.5rem); opacity: 0; }
+}
+
+/* Botanical frame — tulips, roses, orange branches, agave and Delft tiles
+   packed along the four edges, the way the reference art frames its page.
+   Density is deliberately at the EDGES only: the middle stays clear so the
+   wordmark and the orbiting bowls are never sat on. Every piece rises into
+   place over 3.5s, staggered just enough to read as growth rather than a
+   single sliding block. */
+.intro__garden { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.intro__sprig {
+  position: absolute;
+  left: var(--x); bottom: var(--b, auto); top: var(--t, auto);
+  width: var(--w);
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: intro-rise 3.5s var(--ease-out) var(--d, 0s) forwards;
+}
+/* rotation lives on the child so the keyframes own transform on the parent */
+.intro__sprig svg { display: block; width: 100%; height: auto; transform: rotate(var(--r, 0deg)); }
+.intro__sprig--hang { transform-origin: top center; animation-name: intro-hang; }
+
+@keyframes intro-rise {
+  0% { opacity: 0; transform: translateY(34%) scale(0.84); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes intro-hang {
+  0% { opacity: 0; transform: translateY(-34%) scale(0.84); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* a packed border reads as clutter on a phone — drop the filler pieces and
+   keep the anchors */
+@media (max-width: 700px) { .intro__sprig--opt { display: none; } }
+
+/* the ring and the wordmark always sit above the planting */
+.intro__orbit { z-index: 1; }
+
+/* ==========================================================================
+   SECTION PLANTING — greenery grown from a section's own corners
+   Same botanical set and the same 3.5s rise as the loading screen, so the
+   two read as one idea; here it triggers on scroll instead of on load.
+   Reuses @keyframes intro-rise / intro-hang defined just above.
+   ========================================================================== */
+.leafy { position: relative; overflow: hidden; }
+/* content rides above the planting, never behind it */
+.leafy > .container { position: relative; z-index: 1; }
+/* Polder backdrop — the flat farmland around Harderwijk, drawn rather than
+   photographed: no licensing baggage, and it matches the planting instead of
+   fighting it.
+
+   A BAND in the section's bottom padding, not a full-bleed backdrop, so no
+   text ever crosses it. That is what lets it keep real colour — a full-height
+   version had to be washed out to ~25% opacity before the chili-red link
+   cleared 4.5:1, by which point you could not see it.
+
+   Height is a fraction of --space-section, the same token that sets the
+   padding it lives in, so it tracks that gap on every screen. A vh-based
+   height did not: on a tall narrow phone it outgrew the 58px the stacked
+   layout actually leaves and slid under the last link. */
+.leafy__scene {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--space-section) * 0.62);
+  z-index: 0; pointer-events: none;
+  /* soft top edge so the horizon emerges from the page rather than butting it */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26%);
+}
+.leafy__scene svg { display: block; width: 100%; height: 100%; }
+.js .leafy__scene { opacity: 0; }
+.js .leafy.grown .leafy__scene { animation: scene-in 3.5s var(--ease-out) forwards; }
+@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }
+
+.leafy__plants { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.leafy__plant {
+  position: absolute;
+  left: var(--x); bottom: var(--b, auto); top: var(--t, auto);
+  width: var(--w);
+  transform-origin: bottom center;
+}
+.leafy__plant svg { display: block; width: 100%; height: auto; transform: rotate(var(--r, 0deg)); }
+.leafy__plant--hang { transform-origin: top center; }
+/* Visible by default: if GSAP never loads, the planting is simply already
+   there rather than stuck at opacity 0 like the reveals it sits beside. */
+.js .leafy__plant { opacity: 0; }
+.js .leafy.grown .leafy__plant { animation: intro-rise 3.5s var(--ease-out) var(--d, 0s) forwards; }
+.js .leafy.grown .leafy__plant--hang { animation-name: intro-hang; }
+/* the corners are the point — the mid-edge filler only earns its space wide */
+@media (max-width: 900px) { .leafy__plant--opt { display: none; } }
+
+/* ---------- Calm ground ----------
+   Praktisch trades the photographed backdrop and its planting for a quiet
+   gradient wash — the site's own warm neutrals, nothing drawn or photographed
+   competing with the address and phone number this section actually carries.
+   Everything after the vibe section's photography and the parallax break has
+   already been a lot of picture; this is deliberately the quiet room at the
+   end of the night. No --ground-img dependency any more, so the section reads
+   the same whether or not that custom property is set. */
+.leafy--photo { color: var(--houtskool); }
+.leafy--photo .leafy__scene, .leafy--photo .leafy__plants { display: none; }
+.leafy--photo::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(175deg, var(--crema) 0%, #F1EAD8 55%, #E9DFC7 100%);
+}
+.leafy--photo > .container { z-index: 2; }       /* text above everything */
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js [data-reveal], .js [data-reveal-media] { opacity: 1; transform: none; clip-path: none; }
+  .js .leafy__scene, .js .leafy__plant { opacity: 1 !important; animation: none !important; }
+  /* The global animation-duration override above does NOT zero animation-DELAY,
+     so without this the last dish would still sit invisible for half a second
+     behind its stagger. Menu text is content, not decoration — it shows at once. */
+  .js .dish-list .dish { opacity: 1; animation: none !important; }
+  .hero-scrollcue .line { animation: none; }
+  /* no turn: the front photo simply stays. The class is never added anyway
+     (main.js returns before the motion layer), this is belt and braces. */
+  /* the ring holds still and the intro is cut short (see js/main.js) — a
+     motionless 4s hold would be worse than the animation it replaces */
+  .intro__bar > span { animation-duration: 900ms; }
+}
+
+/* ==========================================================================
+   MENU PAGE - "Sunny . Drawn" (live, html[data-menu="sunny"])
+   Warm butter ground, chunky outlined category type, flat colour bands and
+   wavy dividers; every dish carries its own tinted illustration. Adapted to
+   Fuego's palette rather than copied from the CRAV reference.
+   Appended last on purpose - it was authored as an override of the base
+   menu rules above, so cascade order matters.
+   ========================================================================== */
+
+html[data-menu="sunny"] {
+  --butter: #FDF3DC;         /* sunny page ground */
+  --butter-deep: #F8E7BE;    /* alternating band */
+  --ink: #2A1F12;            /* warm ink for outlines */
+  --sun: #F7C600;            /* brand yellow */
+  --sun-deep: #E8A22B;
+  --terracotta: #C96F3F;
+}
+
+html[data-menu="sunny"] body { background: var(--butter); }
+
+/* ---------- Page intro ---------- */
+html[data-menu="sunny"] .page-hero { background: var(--butter); }
+html[data-menu="sunny"] .page-hero h1 { color: var(--chili); }
+
+/* the sticky category nav picks up the sunny ground */
+html[data-menu="sunny"] .menu-nav { background: var(--butter); border-bottom-color: var(--ink); }
+html[data-menu="sunny"] .menu-nav a { border-radius: 999px; }
+html[data-menu="sunny"] .menu-nav a.active { background: var(--chili); color: #fff; }
+
+/* ---------- Wavy divider between sections ---------- */
+.wave { display: block; width: 100%; height: clamp(2.5rem, 6vw, 5rem); }
+.wave svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Section bands ---------- */
+html[data-menu="sunny"] .menu-section { position: relative; padding-block: clamp(2rem, 5vw, 3.5rem); }
+html[data-menu="sunny"] .menu-section + .menu-section { border-top: 0; }
+html[data-menu="sunny"] .menu-section.band { background: var(--butter-deep); }
+html[data-menu="sunny"] .menu-section.band--sun { background: var(--sun); }
+
+/* ---------- Category heading: chunky outlined display type ---------- */
+html[data-menu="sunny"] .menu-section-head { justify-content: center; text-align: center; flex-direction: column; gap: 0.25rem; }
+html[data-menu="sunny"] .menu-section-head h2 {
+  font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.9; color: var(--chili);
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-transform: uppercase; letter-spacing: -0.01em;
+}
+html[data-menu="sunny"] .menu-section.band--sun .menu-section-head h2 { color: #fff; }
+html[data-menu="sunny"] .menu-section-head .count {
+  color: var(--ink); opacity: 0.7; transform: rotate(-3deg);
+  font-size: 0.8125rem;
+}
+
+/* a little rotated eyebrow above each category */
+.sunny-kicker {
+  display: block; text-align: center; margin-bottom: 0.25rem;
+  font-family: var(--font-display); font-variation-settings: var(--display-vsettings);
+  font-style: italic; font-size: clamp(1.125rem, 2.4vw, 1.75rem);
+  color: var(--terracotta); transform: rotate(-4deg);
+}
+html[data-menu="sunny"] .band--sun .sunny-kicker { color: var(--ink); }
+
+/* ---------- Dish tiles ---------- */
+html[data-menu="sunny"] .menu-columns {
+  display: grid; gap: clamp(0.75rem, 1.8vw, 1.25rem); grid-template-columns: 1fr;
+}
+@media (min-width: 560px) { html[data-menu="sunny"] .menu-columns { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { html[data-menu="sunny"] .menu-columns { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1250px) { html[data-menu="sunny"] .menu-columns { grid-template-columns: repeat(4, 1fr); } }
+html[data-menu="sunny"] .dish-list { display: contents; }
+
+html[data-menu="sunny"] .dish {
+  position: relative; border: 3px solid var(--ink); border-radius: 1rem;
+  background: #FFFDF6; padding: 0.875rem 0.875rem 1rem;
+  display: flex; flex-direction: column; gap: 0.125rem;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  box-shadow: 0 4px 0 var(--ink);
+}
+html[data-menu="sunny"] .dish:hover { transform: translate(-2px, -3px); box-shadow: 0 7px 0 var(--ink); }
+html[data-menu="sunny"] .band--sun .dish { background: #FFF9E4; }
+
+/* illustrated bowl sits at the top of every tile that has no photo */
+/* The drawing is the tile's whole visual argument, so let it fill the width
+   rather than sitting as a small centred motif. The backdrop disc (--a5) is
+   what carries it against the near-white tile. */
+.dish-art { display: block; width: 100%; max-width: 10.5rem; margin: 0 auto 0.375rem; }
+.dish-art svg { display: block; width: 100%; height: auto; }
+
+/* photographed dishes keep their photo, framed in the same ink outline */
+html[data-menu="sunny"] .dish[data-photo] .dish-photo {
+  display: block; aspect-ratio: 5 / 4; border-radius: 0.625rem;
+  border: 3px solid var(--ink); margin-bottom: 0.5rem;
+  background-image: var(--dish-photo); background-size: cover; background-position: center;
+}
+html[data-menu="sunny"] .dish-name { font-size: 0.8125rem; letter-spacing: 0.05em; }
+html[data-menu="sunny"] .dish-desc { font-size: 0.875rem; }
+html[data-menu="sunny"] .dish-price { margin-left: auto; }
+
+/* rotated sticker badge for spicy / veggie, CRAV-style */
+html[data-menu="sunny"] .tag-v {
+  position: absolute; top: -0.6rem; left: -0.6rem; z-index: 2;
+  width: 1.75rem; height: 1.75rem; border: 3px solid var(--ink);
+  background: var(--olijf); color: #fff; transform: rotate(-12deg);
+  font-size: 0.75rem;
+}
+html[data-menu="sunny"] .icon-chili {
+  position: absolute; top: -0.55rem; right: -0.4rem; z-index: 2;
+  width: 1.5rem; height: 1.5rem; color: var(--chili);
+  transform: rotate(14deg);
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);
+}
+
+/* ---------- Rules band ---------- */
+html[data-menu="sunny"] .rules-band { background: var(--chili); }
+html[data-menu="sunny"] .rules-band .price-tag { -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+html[data-menu="sunny"] .rules-list li::before { background: var(--sun); }
+
+html[data-menu="sunny"] .allergen-note { background: var(--butter-deep); border-top: 3px solid var(--ink); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-menu="sunny"] .dish:hover { transform: none; }
+}

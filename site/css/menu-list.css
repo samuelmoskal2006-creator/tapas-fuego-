@@ -1,0 +1,124 @@
+/* ==========================================================================
+   FUEGO TAPASBAR — menu-list.css
+   Menu version "list" · the menu as a real menu.
+
+   The other variants dress each dish as a card with its own drawing. This one
+   strips that back to what a menu actually is when you pick one up at a table:
+   one column, one dish per line, leader dots to the price. Nothing competes
+   with the food names.
+
+   Choreography lives here too, not in JS. The script only sets --i and adds
+   .is-plated; every delay below is derived from that index, so a category
+   reads as one connected movement — heading, then rule, then dishes falling
+   in order — rather than a dozen independent fades firing at once.
+
+   Scoped html[data-menu="list"].
+   ========================================================================== */
+
+html[data-menu="list"] body { background: var(--crema); }
+
+/* ---------- The card itself ----------
+   A real menu is a narrow held object, not a full-bleed web grid. 44rem keeps
+   a comfortable measure and, more importantly, forces the single column that
+   makes the leader dots legible: in two columns each line is too short for the
+   dots to read as anything but noise. */
+html[data-menu="list"] .menu-section .container { max-width: 44rem; }
+html[data-menu="list"] .menu-columns { display: block; }
+html[data-menu="list"] .dish-list + .dish-list { margin-top: 0; }
+
+/* the drawings are the whole point of "sunny" and the whole thing this
+   version is arguing against */
+html[data-menu="list"] .dish-art,
+html[data-menu="list"] .wave { display: none; }
+
+/* Bands flattened to the same paper. Alternating colour blocks are a website
+   device; a menu is one continuous sheet, and the category headings already
+   do the separating. */
+html[data-menu="list"] .menu-section.band,
+html[data-menu="list"] .menu-section.band--sun { background: transparent; }
+html[data-menu="list"] .menu-section + .menu-section { border-top: 0; }
+
+/* ---------- Category heading ---------- */
+html[data-menu="list"] .menu-section-head {
+  display: block; text-align: center; margin-bottom: 2.5rem;
+  position: relative; padding-bottom: 1.25rem;
+}
+html[data-menu="list"] .sunny-kicker,
+html[data-menu="list"] .menu-section-head .count {
+  display: block; font-size: var(--size-label); font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--chili-text);
+}
+html[data-menu="list"] .sunny-kicker { margin-bottom: 0.75rem; }
+html[data-menu="list"] .menu-section-head .count { margin-top: 0.75rem; opacity: 0.7; }
+/* the rule that the dishes hang from — drawn, not just present */
+html[data-menu="list"] .menu-section-head::after {
+  content: ""; position: absolute; left: 50%; bottom: 0;
+  width: 4rem; height: 2px; margin-left: -2rem;
+  background: var(--chili);
+  transform: scaleX(0); transform-origin: center;
+}
+
+/* ---------- One dish, one line ---------- */
+html[data-menu="list"] .dish {
+  padding-block: 1rem;
+  border-top: 0;                         /* leader dots do the separating */
+  border-bottom: 1px solid rgba(195, 166, 119, 0.35);
+}
+html[data-menu="list"] .dish:last-child { border-bottom: 1px solid rgba(195, 166, 119, 0.35); }
+html[data-menu="list"] .dish-name { font-size: 1.0625rem; overflow: hidden; }
+html[data-menu="list"] .dish-desc { margin-top: 0.25rem; max-width: 46ch; }
+
+/* Leader dots. The 100vw rule is clipped by the overflow:hidden on .dish-name
+   above — the classic restaurant-menu trick, and the only version that keeps
+   the dots glued to the price no matter how long the dish name is.
+   Only priced items get them: the tapas are all-you-can-eat and genuinely have
+   no price, exactly as on the printed card. */
+html[data-menu="list"] .dish-price { position: relative; padding-left: 0.75rem; }
+html[data-menu="list"] .dish-price::before {
+  content: ""; position: absolute; right: 100%; bottom: 0.34em;
+  width: 100vw; border-bottom: 1.5px dotted rgba(195, 166, 119, 0.9);
+}
+
+@media (hover: hover) {
+  html[data-menu="list"] .dish:hover { padding-left: 0.5rem; border-bottom-color: var(--chili); }
+}
+
+/* ==========================================================================
+   CHOREOGRAPHY — one category, one connected movement
+
+   Gated on .menu-choreo, which menu-list.js adds to <html> and nothing else
+   sets. That is the safety interlock: the hidden state cannot exist unless the
+   script that reveals it is alive. Deliberately NOT gated on .js — main.js
+   sets that whenever GSAP loads, which would hide the menu even if this
+   file failed to load at all.
+   ========================================================================== */
+html[data-menu="list"].menu-choreo .menu-section-head > *,
+html[data-menu="list"].menu-choreo .menu-section .dish {
+  opacity: 0; transform: translateY(14px);
+}
+
+html[data-menu="list"].menu-choreo .menu-section.is-plated .menu-section-head > *,
+html[data-menu="list"].menu-choreo .menu-section.is-plated .dish {
+  opacity: 1; transform: none;
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+/* heading first ... */
+html[data-menu="list"].menu-choreo .menu-section.is-plated .menu-section-head > *:nth-child(1) { transition-delay: 0ms; }
+html[data-menu="list"].menu-choreo .menu-section.is-plated .menu-section-head > *:nth-child(2) { transition-delay: 90ms; }
+html[data-menu="list"].menu-choreo .menu-section.is-plated .menu-section-head > *:nth-child(3) { transition-delay: 160ms; }
+/* ... then the rule draws out of it ... */
+html[data-menu="list"].menu-choreo .menu-section.is-plated .menu-section-head::after {
+  transform: scaleX(1);
+  transition: transform 0.5s var(--ease-out) 240ms;
+}
+/* ... then the dishes drop in order. --i is set per dish by the script, so the
+   cascade continues across BOTH <ul>s instead of restarting at the second. */
+html[data-menu="list"].menu-choreo .menu-section.is-plated .dish {
+  transition-delay: calc(380ms + var(--i, 0) * 55ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-menu="list"].menu-choreo .menu-section-head > *,
+  html[data-menu="list"].menu-choreo .menu-section .dish { opacity: 1; transform: none; }
+  html[data-menu="list"] .menu-section-head::after { transform: scaleX(1); }
+}
