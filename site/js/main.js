@@ -286,13 +286,13 @@
   var heroMedia = document.querySelector(".hero-media img");
   var heroFoot = document.querySelector(".hero-foot");
   var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  if (heroMedia) tl.fromTo(heroMedia, { scale: 1.06 }, { scale: 1, duration: 1.6 }, 0);
+  if (heroMedia) tl.fromTo(heroMedia, { scale: 1.06 }, { scale: 1, duration: 1.1 }, 0);
   if (heroLines.length) {
     // 140% clears the descender padding on the wordmark mask
     gsap.set(heroLines, { yPercent: 140 });
-    tl.to(heroLines, { yPercent: 0, duration: 1, stagger: 0.12 }, 0.1);
+    tl.to(heroLines, { yPercent: 0, duration: 0.75, stagger: 0.09 }, 0.08);
   }
-  if (heroFoot) tl.from(heroFoot, { opacity: 0, duration: 0.8 }, 0.55);
+  if (heroFoot) tl.from(heroFoot, { opacity: 0, duration: 0.5 }, 0.45);
 
   // If the intro overlay is up, the hero moment would play out of sight behind
   // it and be missed entirely. Hold it, and start on the intro's exit.
@@ -590,7 +590,7 @@
     // runs eighty-odd rows through here — at this spacing that would take most
     // of a minute, so everywhere else keeps the brisk original.
     var slow = !!list.closest(".scene-menu");
-    var step = slow ? 0.22 : 0.05;
+    var step = slow ? 0.12 : 0.04;
     gsap.set(rows, { opacity: 0, y: 16 });
     ScrollTrigger.create({
       // NOT the list: .dish-list is `display: contents` in the cards and sunny
@@ -603,7 +603,7 @@
       onEnter: function () {
         gsap.to(rows, {
           opacity: 1, y: 0,
-          duration: slow ? 0.5 : 0.6,
+          duration: slow ? 0.45 : 0.45,
           stagger: step, ease: "power2.out"
         });
       }
@@ -657,13 +657,13 @@
     })(para);
     if (!words.length) return;
 
-    gsap.set(words, { opacity: 0, yPercent: 40, filter: "blur(6px)" });
+    gsap.set(words, { opacity: 0, yPercent: 65, filter: "blur(9px)" });
     ScrollTrigger.create({
       trigger: para, start: "top 82%", once: true,
       onEnter: function () {
         gsap.to(words, {
           opacity: 1, yPercent: 0, filter: "blur(0px)",
-          duration: 0.6, stagger: 0.07, ease: "power2.out"
+          duration: 0.45, stagger: 0.06, ease: "power3.out"
         });
       }
     });
@@ -704,12 +704,12 @@
 
     var tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
     nums.forEach(function (num, i) {
-      var at = i * 0.66;
-      tl.to(num, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at)
-        .to(bodies[i], { opacity: 1, duration: 0.5 }, at + 0.12);
+      var at = i * 0.34;
+      tl.to(num, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)" }, at)
+        .to(bodies[i], { opacity: 1, duration: 0.34 }, at + 0.08);
       // the segment running from this number down to the next one
       if (i < gaps) {
-        tl.to(steps, { "--line-p": (i + 1) / gaps, duration: 0.46, ease: "none" }, at + 0.34);
+        tl.to(steps, { "--line-p": (i + 1) / gaps, duration: 0.26, ease: "none" }, at + 0.2);
       }
     });
 
@@ -739,8 +739,8 @@
         // Stagger tightened as the drawing gained shapes: ~28 strokes at the
         // old 0.09 spacing ran well over two seconds before the cherry landed.
         gsap.to(shapes, {
-          strokeDashoffset: 0, duration: 0.9,
-          ease: "power2.inOut", stagger: 0.045
+          strokeDashoffset: 0, duration: 0.55,
+          ease: "power2.inOut", stagger: 0.026
         });
       }
     });
